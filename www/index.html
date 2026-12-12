@@ -68,6 +68,31 @@ blockquote{margin:10px 0;padding:10px 14px;border-radius:14px;background:#fff4ec
 @keyframes sh{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
 @media(prefers-reduced-motion:reduce){.fade,.shake{animation:none}}
 .note{font-size:13px;color:var(--soft);margin-top:14px}
+header{gap:8px;padding:10px 12px}
+@media(max-width:380px){header h1{font-size:21px}.pill{padding:4px 9px;font-size:14px}.ib{padding:0 8px}}
+.rep{float:right;border:0;background:#e7eef8;color:var(--ink);border-radius:99px;min-height:36px;padding:0 12px;font:700 14px "Baloo 2",system-ui,sans-serif;cursor:pointer;margin:0 0 6px 8px}
+.dlg{position:fixed;inset:0;z-index:50;background:rgba(8,29,56,.6);display:flex;align-items:flex-end;justify-content:center}
+.dlg[hidden]{display:none}
+.sheet{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));animation:fi .25s ease}
+@media(min-width:600px){.dlg{align-items:center}.sheet{border-radius:22px}}
+.row{display:flex;align-items:center;gap:8px}
+.ib.dark{background:#e7eef8;color:var(--ink)}
+.lab{font-weight:800;margin:14px 0 6px;font-size:16px}
+.sw{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;cursor:pointer}
+.sw input{width:22px;height:22px;accent-color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid #d6e0ec;background:#f6f9fc;border-radius:99px;min-height:44px;padding:0 14px;font:700 15px "Baloo 2",system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--bg);border-color:var(--bg);color:#fff}
+.vlist{display:grid;gap:8px}
+.vrow{display:flex;gap:8px;align-items:center;border:2px solid #d6e0ec;border-radius:14px;padding:6px 6px 6px 10px;background:#f6f9fc}
+.vrow.on{border-color:var(--acc);background:#fff4ec}
+.vpick{flex:1;display:flex;gap:10px;align-items:center;text-align:left;border:0;background:none;font:inherit;color:inherit;cursor:pointer;min-height:44px;padding:0}
+.vpick small{display:block;color:var(--soft);font-size:13px;line-height:1.2}
+.radio{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid #9fb3c6;background:#fff}
+.vrow.on .radio{border:6px solid var(--acc)}
+.rng{margin-top:10px}.rng label{display:flex;justify-content:space-between;font-weight:700}
+.rng input{width:100%;height:32px;accent-color:var(--acc)}
+.empty{background:#fff4ec;border-radius:14px;padding:10px 12px;font-size:15px}
 </style>
 </head>
 <body>
@@ -77,7 +102,8 @@ blockquote{margin:10px 0;padding:10px 14px;border-radius:14px;background:#fff4ec
   <span class="sp"></span>
   <span class="pill" id="score">0 pts</span>
   <button class="ib" id="fast" aria-pressed="false" title="Animações rápidas">2×</button>
-  <button class="ib" id="snd" aria-pressed="true" title="Som">Som</button>
+  <button class="ib" id="snd" aria-pressed="true" title="Efeitos sonoros">Som</button>
+  <button class="ib" id="voz" title="Narração e escolha de voz">Voz</button>
 </header>
 <main>
 <section id="scene" aria-label="Clínica veterinária">
@@ -210,6 +236,22 @@ blockquote{margin:10px 0;padding:10px 14px;border-radius:14px;background:#fff4ec
 
 <section id="panel" aria-live="polite"></section>
 </main>
+</div>
+
+<div id="dlg" class="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgT">
+ <div class="sheet">
+  <div class="row"><h3 id="dlgT" style="margin:0">Narração</h3><span class="sp"></span><button class="ib dark" id="dlgX">Fechar</button></div>
+  <label class="sw"><input type="checkbox" id="nOn"><span>Narração ligada</span></label>
+  <p class="lab">Estilo do narrador</p>
+  <div class="chips" id="styles"></div>
+  <p class="lab">Voz</p>
+  <div id="vlist" class="vlist"></div>
+  <div class="rng"><label for="nRate">Velocidade <b id="nRateV"></b></label><input type="range" id="nRate" min="0.5" max="2" step="0.05"></div>
+  <div class="rng"><label for="nPitch">Tom <b id="nPitchV"></b></label><input type="range" id="nPitch" min="0.5" max="2" step="0.05"></div>
+  <label class="sw"><input type="checkbox" id="nOpts"><span>Ler as alternativas em voz alta</span></label>
+  <button class="btn" id="nTest">Ouvir exemplo</button>
+  <button class="btn alt" id="dlgOk" style="margin-top:12px">Pronto</button>
+ </div>
 </div>
 
 <script>
@@ -355,6 +397,82 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.rando
 /* ================= SOM ================= */
 function beep(f,d=.12,type='sine',v=.08,when=0){if(!sound)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime+when;o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+d)}catch(e){}}
 const sfx={ok(){beep(660,.12,'triangle');beep(880,.18,'triangle',.08,.12);beep(1175,.25,'triangle',.07,.26)},bad(){beep(220,.25,'square',.05);beep(165,.35,'square',.05,.2)},mid(){beep(520,.15,'triangle');beep(440,.2,'triangle',.07,.15)},tap(){beep(500,.05,'sine',.05)},beat(){beep(90,.09,'sine',.15)},zap(){beep(1400,.3,'sawtooth',.03)}};
+
+/* ================= NARRAÇÃO ================= */
+const NV={on:true,voice:'',rate:1,pitch:1,style:'natural',opts:true};
+try{Object.assign(NV,JSON.parse(localStorage.getItem('vc_narr')||'{}'))}catch(e){}
+const saveNV=()=>{try{localStorage.setItem('vc_narr',JSON.stringify(NV))}catch(e){}};
+const NAT=window.AndroidTTS||null, WS=NAT?null:(window.speechSynthesis||null);
+const STYLES=[
+ {id:'natural',n:'Natural',r:1,p:1},{id:'calmo',n:'Calmo',r:.85,p:.95},{id:'animado',n:'Animado',r:1.15,p:1.25},
+ {id:'grave',n:'Voz grave',r:.95,p:.65},{id:'professor',n:'Professor',r:.9,p:1.05},{id:'rapido',n:'Rápido',r:1.4,p:1}];
+const SAMPLE='Olá! Eu vou narrar o seu plantão na clínica veterinária. Vamos salvar alguns pacientes?';
+let lastSay='';
+function voices(){
+ let all=[];
+ if(NAT){try{all=JSON.parse(NAT.vozes()||'[]')}catch(e){}}
+ else if(WS){all=WS.getVoices().map(v=>({id:v.voiceURI,name:v.name,lang:v.lang,offline:v.localService}))}
+ const pt=all.filter(v=>/^pt/i.test(v.lang));
+ pt.sort((a,b)=>(/br/i.test(b.lang)-/br/i.test(a.lang))||(a.name>b.name?1:-1));
+ return pt;
+}
+const SUBS=[[/mEq\/L/g,' miliequivalentes por litro'],[/mg\/kg/g,' miligramas por quilo'],[/mg/g,' miligramas'],[/mmHg/g,' milímetros de mercúrio'],[/\bbpm\b/g,'batimentos por minuto'],
+ [/\bFC\b/g,'frequência cardíaca'],[/\bTPC\b/g,'tempo de preenchimento capilar'],[/\bECG\b/g,'eletrocardiograma'],[/\bIV\b/g,'intravenoso'],[/\bDVG\b/g,'D V G'],[/PU\/PD/g,'poliúria e polidipsia'],
+ [/\bSDMA\b/g,'S D M A'],[/\bT4\b/g,'T quatro'],[/(\d+)\s?kg\b/g,'$1 quilos'],[/(\d+)\s?h\b/g,'$1 horas'],[/(\d+)\s?s\b/g,'$1 segundos'],[/1:30/g,'1 para 30'],[/\//g,' ou '],[/["“”]/g,''],[/·/g,'. ']];
+function clean(t){return SUBS.reduce((s,[a,b])=>s.replace(a,b),String(t))}
+function stopSay(){try{if(NAT)NAT.parar();else if(WS)WS.cancel()}catch(e){}}
+function say(text,force){
+ if(!force)lastSay=text;
+ if(!(NV.on||force))return;
+ const t=clean(text);stopSay();
+ try{
+  if(NAT){NAT.falar(t,NV.voice||'',NV.rate,NV.pitch);return}
+  if(!WS)return;
+  const v=WS.getVoices().find(x=>x.voiceURI===NV.voice);
+  (t.match(/[^.!?]+[.!?]*/g)||[t]).forEach(c=>{c=c.trim();if(!c)return;
+   const u=new SpeechSynthesisUtterance(c);u.lang=v?v.lang:'pt-BR';if(v)u.voice=v;u.rate=NV.rate;u.pitch=NV.pitch;WS.speak(u)});
+ }catch(e){}
+}
+const ACT_TXT={conversar:'O veterinário conversa com o tutor.',palpar:'Palpando o paciente.',auscultar:'Auscultando o coração.',injetar:'Aplicando a injeção.',sangue:'Coletando sangue.',
+ raiox:'Hora do raio X!',ultrassom:'Fazendo o ultrassom.',fluido:'Instalando o soro.',cirurgia:'Para o centro cirúrgico!',medicar:'Dando o medicamento.',teste:'Fazendo o teste rápido.',
+ sonda:'Passando a sonda.',limpar:'Desinfetando o ambiente.',esperar:'Esperando...',casa:'Liberando o paciente para casa.',prancheta:'Fazendo as contas.',pressao:'Medindo a pressão.',dieta:'Oferecendo comida.'};
+
+/* --- janela de escolha de voz --- */
+let natTries=0;
+function renderVoices(){
+ const L=$('vlist'),vs=voices();
+ if(!vs.length){
+  if(NAT&&!NAT.pronto()&&natTries++<20){L.innerHTML='<div class="empty">Carregando vozes do aparelho...</div>';setTimeout(renderVoices,400);return}
+  L.innerHTML=`<div class="empty">Nenhuma voz em português encontrada neste ${NAT?'aparelho':'navegador'}. ${NAT?'Toque abaixo para instalar vozes em <b>Configurações › Saída de texto para fala</b>.':'A narração usará a voz padrão, se houver. No celular, o app Android tem mais vozes.'}</div>${NAT?'<button class="btn alt" id="instV">Instalar ou gerenciar vozes</button>':''}`;
+  if(NAT)$('instV').onclick=()=>NAT.configurar();
+  return;
+ }
+ const opts=[{id:'',name:'Padrão do aparelho',lang:'pt-BR',def:1},...vs];
+ L.innerHTML=opts.map((v,i)=>{
+  const label=NAT&&!v.def?`Voz ${i}`:v.name;
+  const sub=v.def?'A voz de português configurada no sistema':[NAT?v.name:'',v.lang,v.offline===false?'precisa de internet':'funciona offline'].filter(Boolean).join(' · ');
+  return `<div class="vrow ${NV.voice===v.id?'on':''}"><button class="vpick" data-id="${esc(v.id)}" aria-pressed="${NV.voice===v.id}"><span class="radio"></span><span><b>${esc(label)}</b><small>${esc(sub)}</small></span></button><button class="ib dark vplay" data-id="${esc(v.id)}">Ouvir</button></div>`}).join('');
+ L.querySelectorAll('.vpick').forEach(b=>b.onclick=()=>{NV.voice=b.dataset.id;saveNV();renderVoices();say(SAMPLE,true)});
+ L.querySelectorAll('.vplay').forEach(b=>b.onclick=()=>{const old=NV.voice;NV.voice=b.dataset.id;say(SAMPLE,true);NV.voice=old});
+}
+function renderDlg(){
+ $('nOn').checked=NV.on;$('nOpts').checked=NV.opts;
+ $('nRate').value=NV.rate;$('nPitch').value=NV.pitch;
+ $('nRateV').textContent=(+NV.rate).toFixed(2).replace('.',',')+'×';$('nPitchV').textContent=(+NV.pitch).toFixed(2).replace('.',',');
+ $('styles').innerHTML=STYLES.map(s=>`<button class="chip" data-s="${s.id}" aria-pressed="${NV.style===s.id}">${s.n}</button>`).join('');
+ $('styles').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const s=STYLES.find(x=>x.id===b.dataset.s);Object.assign(NV,{style:s.id,rate:s.r,pitch:s.p});saveNV();renderDlg();say(SAMPLE,true)});
+ renderVoices();
+}
+function openDlg(){natTries=0;$('dlg').hidden=false;renderDlg();$('dlgX').focus()}
+function closeDlg(){$('dlg').hidden=true;stopSay();$('voz').focus()}
+$('voz').onclick=openDlg;$('dlgX').onclick=closeDlg;$('dlgOk').onclick=closeDlg;
+$('dlg').onclick=e=>{if(e.target.id==='dlg')closeDlg()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dlg').hidden)closeDlg()});
+$('nOn').onchange=e=>{NV.on=e.target.checked;saveNV();if(!NV.on)stopSay()};
+$('nOpts').onchange=e=>{NV.opts=e.target.checked;saveNV()};
+['nRate','nPitch'].forEach(id=>{$(id).oninput=e=>{NV[id==='nRate'?'rate':'pitch']=+e.target.value;NV.style='';saveNV();renderDlg()};$(id).onchange=()=>say(SAMPLE,true)});
+$('nTest').onclick=()=>say(SAMPLE,true);
+if(WS&&'onvoiceschanged' in WS)WS.onvoiceschanged=()=>{if(!$('dlg').hidden)renderVoices()};
 
 /* ================= DESENHO DO PACIENTE ================= */
 function petSVG(p){
@@ -634,6 +752,7 @@ const ACT={
 async function perform(o){
  G.busy=true;
  const verdict=o.p>=100?'ok':o.p>0?'mid':'bad';
+ if(NV.on&&ACT_TXT[o.a]){const k=lastSay;say(ACT_TXT[o.a]);lastSay=k}
  await (ACT[o.a]||ACT.prancheta)(o);
  // reação
  if(verdict==='ok'){wag(true);sfx.ok();const [x,y]=chest();burst('heart',x,y-12,7,{sp:35,up:50,g:-10,max:1100});showMark('ok');}
@@ -648,7 +767,8 @@ async function perform(o){
 
 /* ================= INTERFACE ================= */
 const P=$('panel');
-function show(html){P.innerHTML=`<div class="fade">${html}</div>`;P.scrollTop=0}
+function show(html,speech){P.innerHTML=`<div class="fade">${speech?'<button class="rep" id="rep">Repetir narração</button>':''}${html}</div>`;P.scrollTop=0;
+ if(speech){lastSay=speech;const r=$('rep');r.onclick=()=>say(lastSay,true);say(speech)}}
 function setScore(){$('score').textContent=G.score+' pts'}
 function setHP(){
  const h=G.hp;$('hpBar').style.width=h+'%';$('hpBar').style.background=h>=70?'var(--ok)':h>=40?'var(--mid)':'var(--bad)';$('hpTxt').textContent=h+'%';
@@ -670,8 +790,9 @@ function title(){
   <li><span class="dot" style="background:var(--bad)">✕</span>Inadequada: 0 pts, o paciente piora</li></ul></div>
  ${b?`<p class="muted">Seu recorde: <b>${b}</b> de ${maxScore} pts</p>`:''}
  <button class="btn" id="go">Começar plantão</button>
+ <button class="btn alt" id="goV" style="margin-top:12px">Escolher a voz do narrador</button>
  <p class="note">Jogo educativo. Os casos são fictícios e simplificados; doses e condutas reais dependem de avaliação veterinária.</p>`);
- $('go').onclick=()=>{sfx.tap();intro()};
+ $('go').onclick=()=>{sfx.tap();intro()};$('goV').onclick=openDlg;
  (async()=>{await wait(300);await armTo(-150,300);await armTo(-120,250);await armTo(-150,250);await armTo(0,300)})();
 }
 
@@ -687,7 +808,8 @@ function intro(){
   <div><b>Sexo</b>${esc(c.sexo)}</div><div><b>Idade</b>${esc(c.idade)}</div><div><b>Peso</b>${esc(c.peso)}</div></div>
  <p class="muted" style="margin:0">Queixa do tutor:</p>
  <blockquote>"${esc(c.queixa)}"</blockquote>
- <button class="btn" id="go">Atender ${esc(c.nome)}</button>`);
+ <button class="btn" id="go">Atender ${esc(c.nome)}</button>`,
+ `Caso ${G.ci+1}. ${c.nome}. ${c.esp==='cao'?'Cão':'Gato'}, ${c.raca}, ${c.sexo}, ${c.idade}. Queixa do tutor: ${c.queixa}`);
  $('go').onclick=()=>{sfx.tap();ask()};
 }
 
@@ -698,9 +820,10 @@ function ask(){
  <span class="tag">Etapa ${G.si+1}/${c.etapas.length} · ${esc(e.t)}</span>
  <div class="q">${esc(e.q)}</div>
  <div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${'ABCD'[i]}</span><span>${esc(o.x)}</span></button>`).join('')}</div>
- <p class="hint">Toque numa opção e veja o veterinário em ação</p>`);
+ <p class="hint">Toque numa opção e veja o veterinário em ação</p>`,
+ `Etapa ${G.si+1}: ${e.t}. ${e.q}`+(NV.opts?' '+opts.map((o,i)=>`Opção ${'ABCD'[i]}: ${o.x}.`).join(' '):''));
  P.querySelectorAll('.opt').forEach(b=>b.onclick=async()=>{
-  if(G.busy)return;sfx.tap();
+  if(G.busy)return;sfx.tap();stopSay();
   P.querySelectorAll('.opt').forEach(x=>x.disabled=true);b.classList.add('sel');
   P.querySelector('.hint').textContent='Executando...';
   const o=opts[+b.dataset.i];
@@ -722,7 +845,8 @@ function feedback(o,e){
  <p class="verdict ${v[0]}">${v[1]} <span class="muted" style="font-size:18px">+${o.p} pts</span></p>
  <p>${esc(o.f)}</p>
  ${o.p<100?`<div class="best"><b>Melhor conduta:</b> ${esc(bestO.x)}<br><span class="muted">${esc(bestO.f)}</span></div>`:''}
- <button class="btn" id="go">${lastStep?'Ver desfecho':'Próxima etapa'}</button>`);
+ <button class="btn" id="go">${lastStep?'Ver desfecho':'Próxima etapa'}</button>`,
+ `${v[1]} Mais ${o.p} pontos. ${o.f}`+(o.p<100?` A melhor conduta seria: ${bestO.x}.`:''));
  $('go').onclick=()=>{sfx.tap();G.si++;lastStep?caseEnd():ask()};
 }
 
@@ -736,7 +860,8 @@ function caseEnd(){
  <ul class="steps">${G.log.map(l=>`<li><span class="dot" style="background:${l.p>=100?'var(--ok)':l.p>0?'var(--mid)':'var(--bad)'}">${l.p>=100?'✓':l.p>0?'!':'✕'}</span>${esc(l.t)}<span class="sp"></span><b>${l.p}</b></li>`).join('')}</ul>
  <div class="card"><b>Pérola clínica</b><br>${esc(c.perola)}</div>
  <p><b>${pts}</b> de ${c.etapas.length*100} pts neste caso</p>
- <button class="btn" id="go">${lastCase?'Ver resultado final':'Próximo paciente'}</button>`);
+ <button class="btn" id="go">${lastCase?'Ver resultado final':'Próximo paciente'}</button>`,
+ `Desfecho de ${c.nome}: ${out[1]}. Você fez ${pts} pontos neste caso. Pérola clínica: ${c.perola}`);
  $('go').onclick=async()=>{sfx.tap();if(lastCase){final();return}
   await goTo(420,1);G.ci++;intro()};
 }
@@ -751,7 +876,8 @@ function final(){
  <div class="big">${G.score}<span style="font-size:22px;color:var(--soft)"> / ${maxScore}</span></div>
  <p>${G.score>b?'Novo recorde!':`Recorde: ${Math.max(b,G.score)} pts`}</p>
  <p class="muted">${pct>=.9?'Raciocínio clínico afiado. Seus pacientes agradecem!':pct>=.7?'Muito bem! Revise as pérolas dos casos em que perdeu pontos.':'Bom começo! Jogue de novo: as opções mudam de ordem a cada partida.'}</p>
- <button class="btn" id="go">Jogar novamente</button>`);
+ <button class="btn" id="go">Jogar novamente</button>`,
+ `Fim do plantão! Você fez ${G.score} de ${maxScore} pontos. Sua classificação: ${rank}.`);
  $('go').onclick=()=>{sfx.tap();title()};
  goTo(TABLEX,1).then(async()=>{for(let i=0;i<3;i++){await armTo(-160,220);await armTo(-130,220)}await armTo(0,300)});
 }

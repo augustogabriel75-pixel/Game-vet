@@ -11,6 +11,7 @@ import android.webkit.WebViewClient;
 public class MainActivity extends Activity {
 
     private WebView web;
+    private Narrador narrador;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -24,6 +25,8 @@ public class MainActivity extends Activity {
         s.setDomStorageEnabled(true); // guarda recorde e preferências
         s.setMediaPlaybackRequiresUserGesture(false);
         web.setWebViewClient(new WebViewClient());
+        narrador = new Narrador(this);
+        web.addJavascriptInterface(narrador, "AndroidTTS");
         setContentView(web);
 
         if (state != null) {
@@ -43,11 +46,18 @@ public class MainActivity extends Activity {
     protected void onPause() {
         super.onPause();
         web.onPause();
+        if (narrador != null) narrador.parar();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
         web.onResume();
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (narrador != null) narrador.desligar();
+        super.onDestroy();
     }
 }

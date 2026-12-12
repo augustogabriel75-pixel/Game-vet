@@ -14,11 +14,22 @@ Jogo educativo de **casos clínicos veterinários** para Android. Em cada etapa 
 
 Cada caso tem 4 etapas (anamnese/exame, diagnóstico, estabilização, tratamento). As respostas valem 100 pts (correta), 40 pts (parcial) ou 0 pts (inadequada), e as escolhas erradas pioram o estado do paciente. No fim de cada caso aparecem o desfecho e uma "pérola clínica".
 
+## Narração
+
+O jogo narra a queixa do tutor, as perguntas, as alternativas, as ações do veterinário e as explicações. No botão **Voz** (ou em "Escolher a voz do narrador" na tela inicial) você escolhe:
+
+- **Voz:** todas as vozes em português instaladas no aparelho, cada uma com botão "Ouvir"
+- **Estilo:** Natural, Calmo, Animado, Voz grave, Professor ou Rápido
+- **Velocidade e tom:** ajuste fino
+- Ligar ou desligar a narração e a leitura das alternativas
+
+No APK a narração usa o sintetizador de voz do Android (funciona offline). Para ter mais vozes, instale-as em *Configurações › Idioma › Saída de texto para fala*; o próprio jogo tem um atalho para essa tela. No navegador são usadas as vozes do navegador.
+
 ## Estrutura
 
 ```
 www/index.html      → o jogo completo (HTML + SVG + JavaScript, funciona offline)
-android/            → projeto Android Studio (WebView que carrega www/)
+android/            → projeto Android Studio (WebView que carrega www/ + narração nativa)
 .github/workflows/  → compila o APK automaticamente no GitHub Actions
 ```
 
