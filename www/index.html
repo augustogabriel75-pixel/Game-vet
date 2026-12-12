@@ -93,6 +93,52 @@ header{gap:8px;padding:10px 12px}
 .rng{margin-top:10px}.rng label{display:flex;justify-content:space-between;font-weight:700}
 .rng input{width:100%;height:32px;accent-color:var(--acc)}
 .empty{background:#fff4ec;border-radius:14px;padding:10px 12px;font-size:15px}
+.coin{display:inline-block;width:14px;height:14px;border-radius:50%;background:#ffd166;box-shadow:inset 0 0 0 2.5px #e0a800;margin-right:6px;vertical-align:-2px}
+.small{font-size:14px}
+.back{border:0;background:none;color:var(--soft);font:700 15px "Baloo 2",system-ui,sans-serif;min-height:40px;padding:0;cursor:pointer;display:block}
+.career{background:var(--bg);color:#fff;border-radius:18px;padding:14px 16px;margin-bottom:6px}
+.career .tag{color:#ffb3a7}.career .muted{color:#b9c9de}
+.xp{height:12px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden;margin:8px 0 4px}
+.xp i{display:block;height:100%;background:var(--acc);border-radius:9px;transition:width .8s}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px;text-align:center;font-size:13px;color:#b9c9de}
+.stats b{display:block;font-size:24px;line-height:1.1;color:#fff}.stats small{font-size:14px;color:#b9c9de}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px}
+details.card summary{font-weight:800;cursor:pointer;min-height:32px}
+.lvls,.clist{display:grid;gap:10px;margin-top:8px}
+.lvl{display:grid;gap:4px;text-align:left;border:0;border-radius:16px;padding:14px;color:#fff;cursor:pointer;font:500 15px/1.35 "Baloo 2",system-ui,sans-serif;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.lv0{background:#2a9d8f}.lv1{background:#e07a2f}.lv2{background:#b23a48}
+.lvl:disabled{background:#c9d3de;color:#55657a;box-shadow:none;cursor:default}
+.lvh{display:flex;justify-content:space-between;align-items:center}.lvh b{font-size:24px}.st{font-weight:800}
+.lvbar{height:8px;background:rgba(255,255,255,.3);border-radius:9px;overflow:hidden}.lvbar i{display:block;height:100%;background:#ffd166}
+.lock{font-weight:700;font-size:14px}
+.crow{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid #d6e0ec;background:#f6f9fc;border-radius:14px;padding:10px 12px;font:500 15px "Baloo 2",system-ui,sans-serif;color:var(--ink);cursor:pointer;min-height:56px;width:100%}
+.crow:disabled{opacity:.55;cursor:default}.crow.dim{opacity:.6}
+.cn{flex:none;width:34px;height:34px;border-radius:10px;background:var(--bg);color:#fff;display:grid;place-items:center;font-weight:800}
+.cn.ok{background:var(--ok)}
+.ct{flex:1}.ct b{display:block;font-size:17px;line-height:1.2}.ct small{color:var(--soft);font-size:13px}
+.cs{flex:none;color:#e0a800;font-size:18px;letter-spacing:1px;font-weight:800}.cs.none{color:#c2ccd8}
+.mini{border:0;border-radius:99px;min-height:40px;padding:0 14px;font:800 14px "Baloo 2",system-ui,sans-serif;background:#fff1c7;color:#7a5200;cursor:pointer;white-space:nowrap}
+.mini.buy{background:var(--acc);color:#fff}.mini.use{background:var(--bg);color:#fff}.mini.off{background:#e7eef8;color:var(--soft)}
+.mini:disabled{opacity:.5;cursor:default}
+.opt.out{opacity:.35!important;text-decoration:line-through}
+.bigstars{display:flex;justify-content:center;gap:10px;font-size:52px;line-height:1;margin:8px 0;color:#d6e0ec}
+.bigstars span.on{color:#ffc93c;animation:pop .5s backwards}
+@keyframes pop{0%{transform:scale(0) rotate(-40deg)}70%{transform:scale(1.3)}100%{transform:none}}
+.earn{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center;margin:6px 0}
+.earn div{background:#f3f7fb;border-radius:14px;padding:8px;font-size:14px;color:var(--soft)}.earn b{display:block;font-size:24px;color:var(--ink)}
+.wallet{font-weight:800;font-size:18px;background:#fff7dc;border-radius:99px;padding:4px 12px}
+.shop{display:grid;gap:8px}
+.item{display:flex;gap:10px;align-items:center;border:2px solid #e3eaf2;border-radius:14px;padding:8px 8px 8px 12px}
+.item>span{flex:1}.item small{display:block;color:var(--soft);font-size:13px;line-height:1.25}
+.inp{width:100%;font:600 16px "Baloo 2",system-ui,sans-serif;border:2px solid #d6e0ec;border-radius:12px;padding:10px 12px;min-height:46px;color:var(--ink);background:#fff}
+.sw8{display:flex;flex-wrap:wrap;gap:10px}
+.swc{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #d6e0ec;cursor:pointer}
+.swc.on{box-shadow:0 0 0 3px var(--acc)}
+.toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);z-index:60;background:#14243a;color:#fff;border-radius:16px;padding:10px 18px;box-shadow:0 8px 24px rgba(0,0,0,.3);text-align:center;min-width:220px;max-width:92vw}
+.toast b{display:block;font-size:17px}.toast span{color:#ffd166;font-weight:700}
+.toast.pop{animation:fi .3s ease}
+.toast[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.bigstars span.on{animation:none}}
 </style>
 </head>
 <body>
@@ -100,7 +146,7 @@ header{gap:8px;padding:10px 12px}
 <header>
   <h1>Vet<b>Casos</b></h1>
   <span class="sp"></span>
-  <span class="pill" id="score">0 pts</span>
+  <span class="pill" id="score" title="Moedas">0</span>
   <button class="ib" id="fast" aria-pressed="false" title="Animações rápidas">2×</button>
   <button class="ib" id="snd" aria-pressed="true" title="Efeitos sonoros">Som</button>
   <button class="ib" id="voz" title="Narração e escolha de voz">Voz</button>
@@ -110,12 +156,12 @@ header{gap:8px;padding:10px 12px}
 <div id="hp" hidden><span id="hpName">Paciente</span><span class="bar"><i id="hpBar"></i></span><span id="hpTxt">100%</span></div>
 <svg id="svg" viewBox="0 0 400 250" role="img" aria-label="Veterinário atendendo o paciente na mesa de exame">
   <defs>
-    <linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6f0fa"/><stop offset="1" stop-color="#d3e4f4"/></linearGradient>
+    <linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop id="gw1" offset="0" stop-color="#e6f0fa"/><stop id="gw2" offset="1" stop-color="#d3e4f4"/></linearGradient>
     <linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc4f2"/><stop offset="1" stop-color="#c9ecff"/></linearGradient>
   </defs>
   <!-- sala -->
   <rect width="400" height="210" fill="url(#gw)"/>
-  <rect y="150" width="400" height="60" fill="#c3d8ec"/>
+  <rect id="wain" y="150" width="400" height="60" fill="#c3d8ec"/>
   <rect y="148" width="400" height="4" fill="#a9c3dc"/>
   <rect y="210" width="400" height="40" fill="#8fa9c0"/>
   <g stroke="#7f98ae" stroke-width="1">
@@ -139,6 +185,19 @@ header{gap:8px;padding:10px 12px}
   <g fill="#ff6b57"><ellipse cx="331" cy="58" rx="11" ry="9"/><circle cx="316" cy="44" r="5"/><circle cx="325" cy="37" r="5"/><circle cx="337" cy="37" r="5"/><circle cx="346" cy="44" r="5"/></g>
   <!-- armário -->
   <rect x="372" y="100" width="28" height="110" fill="#e9f0f7" stroke="#a9c3dc"/><circle cx="378" cy="150" r="2" fill="#7b8fa3"/>
+
+  <!-- decoração comprada na loja -->
+  <g id="d_diploma" display="none"><rect x="236" y="56" width="52" height="36" rx="3" fill="#b07a45"/><rect x="240" y="60" width="44" height="28" fill="#fffdf6"/><path d="M246 68h32M246 73h32M252 78h20" stroke="#9fb3c6" stroke-width="1.5"/><circle cx="276" cy="83" r="4" fill="#ff6b57"/></g>
+  <g id="d_planta" display="none" transform="translate(288,0)"><path d="M78 168 q-14 -20 -4 -40 M82 168 q4 -30 18 -42 M80 168 q-2 -26 -20 -30 M81 168 q10 -16 22 -16" stroke="#3f8f4f" stroke-width="3" fill="none"/><ellipse cx="74" cy="128" rx="5" ry="9" fill="#4fae5f" transform="rotate(-20 74 128)"/><ellipse cx="100" cy="126" rx="5" ry="10" fill="#4fae5f" transform="rotate(35 100 126)"/><ellipse cx="60" cy="138" rx="9" ry="4" fill="#4fae5f"/><ellipse cx="104" cy="152" rx="8" ry="4" fill="#4fae5f"/><path d="M68 166h26l-4 26h-18z" fill="#ff6b57"/><rect x="66" y="163" width="30" height="5" rx="2" fill="#e05a47"/></g>
+  <g id="d_aquario" display="none"><rect x="150" y="160" width="40" height="50" fill="#7b8fa3"/><rect x="146" y="124" width="48" height="36" rx="3" fill="#bfe6ff" stroke="#7b8fa3" stroke-width="2"/><rect x="148" y="150" width="44" height="8" fill="#e9d8a6"/><path d="M156 150 q-3 -10 2 -16 M184 150 q4 -12 -1 -18" stroke="#3f8f4f" stroke-width="2.5" fill="none"/><g id="fish"><path d="M0 0 q6 -5 12 0 q-6 5 -12 0z M0 0 l-5 -4v8z" fill="#ff9f43"/></g></g>
+  <g id="d_tapete" display="none"><ellipse cx="295" cy="226" rx="70" ry="10" fill="#ff6b57" opacity=".85"/><ellipse cx="295" cy="226" rx="56" ry="7" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 4"/></g>
+  <g id="d_mascote" display="none" transform="translate(386,100)"><ellipse cx="0" cy="-7" rx="13" ry="7" fill="#f2a65a"/><circle cx="-10" cy="-11" r="6" fill="#f2a65a"/><path d="M-15 -15l2 -6 3 5M-8 -16l2 -6 2 6" fill="#f2a65a"/><path d="M-13 -11q2 1.5 4 0" stroke="#5b4a3d" fill="none"/><path d="M12 -6q8 2 6 -6" stroke="#f2a65a" stroke-width="3" fill="none" stroke-linecap="round"/><text id="zzz" x="0" y="-22" font-size="8" fill="#5b6b80" font-family="sans-serif" font-weight="700">z</text></g>
+  <!-- microscópio -->
+  <g id="micro" opacity="0" transform="translate(200,70)">
+    <circle r="30" fill="#f7f1e3" stroke="#14243a" stroke-width="3"/>
+    <g id="microDots"></g>
+    <path d="M22 22l12 12" stroke="#14243a" stroke-width="5" stroke-linecap="round"/>
+  </g>
 
   <!-- soro (IV) -->
   <g id="iv" opacity="0">
@@ -179,26 +238,29 @@ header{gap:8px;padding:10px 12px}
     <g id="legB"><rect x="-4" y="0" width="8" height="40" rx="3" fill="#1f3f63"/><ellipse cx="3" cy="41" rx="7.5" ry="3.5" fill="#222"/></g>
     <g id="legF"><rect x="-4" y="0" width="8" height="40" rx="3" fill="#24476b"/><ellipse cx="3" cy="41" rx="7.5" ry="3.5" fill="#2b2b2b"/></g>
     <g id="vup">
-      <g id="armB"><rect x="-4.5" y="0" width="9" height="34" rx="4.5" fill="#e3ebf3" stroke="#b9c6d3"/><circle cy="37" r="5" fill="#e8b48a"/></g>
-      <path d="M-16 -96 Q0 -101 16 -96 L19 -38 L-19 -38Z" fill="#fff" stroke="#c5d2df" stroke-width="1.5"/>
-      <path d="M-8 -97 L0 -84 L8 -97Z" fill="#2a9d8f"/>
+      <g id="armB"><rect class="sleeveB" x="-4.5" y="0" width="9" height="34" rx="4.5" fill="#e3ebf3" stroke="#b9c6d3"/><circle class="skin" cy="37" r="5" fill="#e8b48a"/></g>
+      <path id="vcoat" d="M-16 -96 Q0 -101 16 -96 L19 -38 L-19 -38Z" fill="#fff" stroke="#c5d2df" stroke-width="1.5"/>
+      <path id="vscrub" d="M-8 -97 L0 -84 L8 -97Z" fill="#2a9d8f"/>
       <path d="M0 -84V-40" stroke="#dbe4ee" stroke-width="1.5"/>
       <rect x="5" y="-74" width="9" height="10" rx="2" fill="#f3f7fb" stroke="#c5d2df"/><rect x="7" y="-79" width="2" height="8" fill="#ff6b57"/>
       <rect x="-14" y="-74" width="8" height="5" rx="1" fill="#ff6b57"/>
-      <path d="M-6 -97 C -12 -84 -8 -76 0 -74 C 8 -76 12 -84 6 -97" stroke="#2d2d2d" stroke-width="2" fill="none"/>
-      <circle cx="0" cy="-73" r="3.2" fill="#9aa7b4" stroke="#2d2d2d"/>
+      <path id="vsteth" d="M-6 -97 C -12 -84 -8 -76 0 -74 C 8 -76 12 -84 6 -97" stroke="#2d2d2d" stroke-width="2" fill="none"/>
+      <circle id="vstethD" cx="0" cy="-73" r="3.2" fill="#9aa7b4" stroke="#2d2d2d"/>
       <g id="head">
-        <rect x="-4" y="-5" width="8" height="7" fill="#e8b48a"/>
-        <circle cx="1" cy="-16" r="14" fill="#e8b48a"/>
-        <circle cx="-4" cy="-15" r="3.2" fill="#dba67c"/>
-        <path d="M-14 -14 Q-16 -33 2 -32 Q18 -31 15 -18 Q9 -27 -1 -25 Q-9 -22 -13 -8Z" fill="#4a2f22"/>
+        <path id="vlong" class="hair" display="none" d="M-12 -24 Q-24 -10 -18 10 Q-12 14 -8 6 Q-12 -6 -6 -18Z" fill="#4a2f22"/>
+        <rect class="skin" x="-4" y="-5" width="8" height="7" fill="#e8b48a"/>
+        <circle class="skin" cx="1" cy="-16" r="14" fill="#e8b48a"/>
+        <circle class="skin ear" cx="-4" cy="-15" r="3.2" fill="#dba67c"/>
+        <path id="vshort" class="hair" d="M-14 -14 Q-16 -33 2 -32 Q18 -31 15 -18 Q9 -27 -1 -25 Q-9 -22 -13 -8Z" fill="#4a2f22"/>
+        <path id="vcurly" class="hair" display="none" d="M-15 -12 Q-22 -22 -14 -28 Q-12 -38 -2 -35 Q6 -41 12 -34 Q21 -32 17 -22 Q12 -27 4 -26 Q-6 -26 -10 -18 Q-11 -12 -15 -12Z" fill="#4a2f22"/>
         <path id="cap" opacity="0" d="M-15 -18 Q-14 -36 2 -35 Q18 -34 16 -19Z" fill="#2a9d8f"/>
         <circle cx="8" cy="-17" r="1.9" fill="#222"/>
-        <path d="M9 -22 l5 -1" stroke="#4a2f22" stroke-width="1.5"/>
+        <path class="brow" d="M9 -22 l5 -1" stroke="#4a2f22" stroke-width="1.5"/>
+        <g id="vglasses" display="none"><circle cx="9" cy="-17" r="4.5" fill="#fff" fill-opacity=".25" stroke="#14243a" stroke-width="1.6"/><path d="M4.5 -17h-7" stroke="#14243a" stroke-width="1.6"/></g>
         <path id="mouth" d="M6 -9 q3 2.5 7 0" stroke="#7a3b2a" stroke-width="1.5" fill="none"/>
         <rect id="mask" opacity="0" x="1" y="-13" width="15" height="9" rx="3" fill="#9fd3e6"/>
       </g>
-      <g id="armF"><rect x="-4.5" y="0" width="9" height="34" rx="4.5" fill="#fff" stroke="#b9c6d3"/><circle cy="37" r="5" fill="#e8b48a"/><g id="tool" transform="translate(0,37)"></g></g>
+      <g id="armF"><rect class="sleeveF" x="-4.5" y="0" width="9" height="34" rx="4.5" fill="#fff" stroke="#b9c6d3"/><circle class="skin" cy="37" r="5" fill="#e8b48a"/><g id="tool" transform="translate(0,37)"></g></g>
     </g>
   </g>
 
@@ -238,6 +300,8 @@ header{gap:8px;padding:10px 12px}
 </main>
 </div>
 
+<div id="toast" class="toast" hidden role="status"></div>
+
 <div id="dlg" class="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgT">
  <div class="sheet">
   <div class="row"><h3 id="dlgT" style="margin:0">Narração</h3><span class="sp"></span><button class="ib dark" id="dlgX">Fechar</button></div>
@@ -254,128 +318,17 @@ header{gap:8px;padding:10px 12px}
  </div>
 </div>
 
+<script src="casos.js"></script>
 <script>
 {
 const NS='http://www.w3.org/2000/svg';
 const $=id=>document.getElementById(id);
 const FLOOR=210,TABLE_Y=168,PX=298,HOME=112,TABLEX=224;
 
-/* ================= CASOS CLÍNICOS ================= */
-const CASES=[
-{
- nome:'Thor',esp:'cao',raca:'Dogue Alemão',sexo:'Macho',idade:'5 anos',peso:'62 kg',size:1.12,cor:'#7f8c99',cor2:'#5d6873',cor3:'#a7b1bb',
- queixa:'Jantou muito e logo depois correu no quintal. Há 1 hora está inquieto, babando, tentando vomitar sem conseguir e com a barriga cada vez mais inchada.',
- perola:'Cão de raça grande e tórax profundo, com ânsia improdutiva e distensão abdominal, tem dilatação-vólvulo gástrica (DVG) até prova em contrário. É emergência cirúrgica: estabilize, descomprima, confirme e opere.',
- etapas:[
-  {t:'Atendimento inicial',q:'Thor chegou agora. Qual sua primeira conduta?',o:[
-   {x:'Exame físico rápido: frequência cardíaca, pulso, mucosas, TPC e palpação e percussão do abdome',a:'palpar',p:100,f:'Abdome cranial muito distendido e timpânico, FC 180 bpm, pulso fraco, mucosas pálidas e TPC de 3 s. São sinais de choque, com forte suspeita de DVG.'},
-   {x:'Aplicar um antiemético e mandar para casa em observação',a:'casa',p:0,f:'Ânsia de vômito sem conseguir vomitar, com abdome distendido, em cão de tórax profundo é emergência. Esperar aumenta a necrose gástrica e a mortalidade.'},
-   {x:'Agendar endoscopia para amanhã cedo',a:'esperar',p:0,f:'Não há tempo: a torção compromete a circulação do estômago e o retorno venoso em poucas horas.'}]},
-  {t:'Estabilização',q:'Thor está em choque. O que fazer agora?',o:[
-   {x:'Acesso venoso em veia cefálica, fluidoterapia agressiva e descompressão gástrica (trocarte ou sonda orogástrica)',a:'fluido',p:100,f:'Perfeito. A perfusão melhora e a descompressão alivia a pressão do estômago dilatado sobre o diafragma e a veia cava.'},
-   {x:'Fluidoterapia por acesso em veia safena (membro pélvico)',a:'injetar',p:40,f:'Fluidoterapia é indicada, mas na DVG o estômago comprime a veia cava caudal: o fluido dado pelos membros pélvicos chega mal à circulação. Prefira a cefálica ou a jugular.'},
-   {x:'Levar direto para a radiografia, sem estabilizar',a:'raiox',p:40,f:'O diagnóstico importa, mas o paciente em choque precisa ser estabilizado primeiro.'}]},
-  {t:'Diagnóstico',q:'Qual exame confirma a suspeita?',o:[
-   {x:'Radiografia abdominal em decúbito lateral direito',a:'raiox',p:100,f:'O sinal da "bolha dupla" (ou "braço de Popeye"), com o piloro deslocado dorsal e cranialmente, confirma o vólvulo.'},
-   {x:'Hemograma e lactato',a:'sangue',p:40,f:'Ajudam a avaliar o paciente (o lactato tem valor prognóstico), mas não confirmam a torção.'},
-   {x:'Urinálise',a:'sonda',p:0,f:'A urinálise não tem papel no diagnóstico da DVG.'}]},
-  {t:'Tratamento definitivo',q:'Thor está estável e a DVG foi confirmada. E agora?',o:[
-   {x:'Cirurgia: reposicionar o estômago, avaliar viabilidade gástrica e do baço e fazer a gastropexia',a:'cirurgia',p:100,f:'Correto! A gastropexia fixa o estômago na parede abdominal e reduz a recidiva de até cerca de 80% para menos de 5%.'},
-   {x:'Só manter a sonda de descompressão e dar alta amanhã',a:'casa',p:0,f:'Sem desfazer a torção cirurgicamente o estômago continua torcido; e sem gastropexia a recidiva é muito alta.'},
-   {x:'Antibiótico e repouso',a:'medicar',p:0,f:'A DVG é um problema mecânico: só a cirurgia resolve.'}]}
- ]},
-{
- nome:'Paçoca',esp:'gato',raca:'Sem raça definida',sexo:'Macho castrado',idade:'4 anos',peso:'5,2 kg',size:1,cor:'#e8994a',cor2:'#c4762c',cor3:'#fbe3c8',
- queixa:'Desde ontem vai toda hora à caixa de areia, faz força, mia de dor e sai pouca ou nenhuma urina. Hoje está prostrado e vomitou duas vezes.',
- perola:'Gato macho com esforço para urinar e pouca urina é obstrução uretral até prova em contrário. A hipercalemia é o que mata: estabilize o coração antes de desobstruir.',
- etapas:[
-  {t:'Exame físico',q:'O que você faz primeiro no exame de Paçoca?',o:[
-   {x:'Palpar a bexiga com cuidado',a:'palpar',p:100,f:'Bexiga grande, firme, dolorosa e que não esvazia com pressão leve: obstrução uretral.'},
-   {x:'Dar furosemida para ele urinar mais',a:'injetar',p:0,f:'Diurético com a uretra obstruída aumenta a pressão dentro da bexiga e o risco de ruptura.'},
-   {x:'Indicar ração úmida e reavaliar em 1 semana',a:'dieta',p:0,f:'Mudança de dieta ajuda na prevenção, mas um gato obstruído é emergência: pode morrer em 24 a 72 h.'}]},
-  {t:'Exames prioritários',q:'Ele está obstruído há mais de 24 h e prostrado. Qual exame é prioridade?',o:[
-   {x:'Eletrólitos (potássio), função renal e eletrocardiograma',a:'sangue',p:100,f:'Potássio de 8,2 mEq/L e bradicardia no ECG: hipercalemia grave, com risco de arritmia fatal. Há também azotemia pós-renal.'},
-   {x:'Radiografia abdominal primeiro',a:'raiox',p:40,f:'É útil para procurar urólitos, mas a hipercalemia pode matar antes. Priorize eletrólitos e ECG.'},
-   {x:'Cultura de urina e aguardar o resultado',a:'esperar',p:0,f:'A cultura leva dias. O paciente é instável agora.'}]},
-  {t:'Estabilização',q:'Como corrigir a hipercalemia?',o:[
-   {x:'Fluidoterapia, gluconato de cálcio IV lento (protege o coração) e insulina regular com glicose',a:'fluido',p:100,f:'Isso. O cálcio estabiliza a membrana cardíaca em minutos; a insulina com glicose leva o potássio para dentro das células.'},
-   {x:'Fluidoterapia com cloreto de potássio',a:'fluido',p:0,f:'Nunca suplemente potássio num paciente hipercalêmico: pode causar parada cardíaca.'},
-   {x:'Sedar e desobstruir imediatamente, sem estabilizar',a:'sonda',p:40,f:'A desobstrução é essencial, mas sedar um gato com hipercalemia grave sem estabilizar antes é arriscado.'}]},
-  {t:'Tratamento',q:'Paçoca está estável. Qual o próximo passo?',o:[
-   {x:'Sob sedação: sonda uretral, lavagem da bexiga, sistema coletor fechado, controle do débito urinário e analgesia',a:'sonda',p:100,f:'Desobstruído! Na alta: mais água, ração úmida e enriquecimento ambiental, porque o estresse pesa muito na cistite idiopática felina.'},
-   {x:'Comprimir a bexiga com força para "empurrar" a obstrução',a:'palpar',p:0,f:'A compressão forçada de uma bexiga obstruída pode rompê-la.'},
-   {x:'Alta com antibiótico oral',a:'medicar',p:0,f:'A maioria das obstruções felinas não é bacteriana, e o paciente continuaria obstruído.'}]}
- ]},
-{
- nome:'Pipoca',esp:'cao',raca:'Sem raça definida',sexo:'Fêmea',idade:'3 meses',peso:'4,1 kg',size:.78,cor:'#3d2b22',cor2:'#2a1d17',cor3:'#c98b52',
- queixa:'Parou de comer, vomita várias vezes ao dia e tem diarreia com sangue e cheiro muito forte há 2 dias. Está muito quieta.',
- perola:'Filhote não vacinado com vômito e diarreia hemorrágica: pense em parvovirose. O teste fecal confirma, e o tratamento intensivo de suporte salva a maioria dos pacientes.',
- etapas:[
-  {t:'Anamnese',q:'Qual pergunta ao tutor é mais importante agora?',o:[
-   {x:'"Ela já tomou vacinas e vermífugo? Teve contato com outros cães?"',a:'conversar',fala:'Vacinas?',resp:'Nenhuma...',p:100,f:'Não vacinada e foi passear num parque com outros cães há uma semana. Risco alto de parvovirose.'},
-   {x:'"Qual a marca da ração?"',a:'conversar',fala:'Ração?',resp:'Hã?',p:40,f:'Pode ser relevante em outros casos, mas não explica um quadro tão grave.'},
-   {x:'"Ela dorme na sua cama?"',a:'conversar',fala:'Cama?',resp:'Às vezes',p:0,f:'Não ajuda a esclarecer o quadro.'}]},
-  {t:'Diagnóstico',q:'Qual exame faz agora?',o:[
-   {x:'Teste rápido de antígeno de parvovírus nas fezes e hemograma',a:'teste',p:100,f:'Teste POSITIVO. O hemograma mostra leucopenia grave.'},
-   {x:'Radiografia abdominal',a:'raiox',p:40,f:'Corpo estranho é um diagnóstico diferencial em filhotes, mas o histórico aponta para parvovirose, e o teste rápido é mais direto.'},
-   {x:'Nenhum: dar vermífugo e mandar para casa',a:'casa',p:0,f:'Verminose não explica um quadro tão grave. Sem tratamento, a parvovirose tem alta mortalidade.'}]},
-  {t:'Tratamento',q:'Parvovirose confirmada. Qual a conduta?',o:[
-   {x:'Internar em isolamento: fluidoterapia IV, antiemético (maropitant), antibiótico de amplo espectro, analgesia e nutrição enteral precoce',a:'fluido',p:100,f:'Excelente. A alimentação precoce acelera a recuperação intestinal, e o antibiótico protege contra infecção vinda do intestino num paciente com leucopenia.'},
-   {x:'Tratar em casa só com soro caseiro',a:'casa',p:0,f:'Não é suficiente para a desidratação e as perdas da parvovirose grave.'},
-   {x:'Jejum absoluto de 5 dias',a:'esperar',p:0,f:'O jejum prolongado atrasa a recuperação do intestino. Hoje se recomenda nutrição enteral precoce.'}]},
-  {t:'Biossegurança',q:'Como limpar o ambiente da clínica e da casa?',o:[
-   {x:'Hipoclorito de sódio diluído (água sanitária cerca de 1:30) e vacinar os outros cães da casa',a:'limpar',p:100,f:'O parvovírus resiste a muitos desinfetantes e persiste por meses no ambiente; o hipoclorito é eficaz.'},
-   {x:'Álcool 70%',a:'limpar',p:0,f:'O parvovírus não é envelopado e resiste ao álcool.'},
-   {x:'Só varrer bem',a:'limpar',p:0,f:'O vírus continua no ambiente e pode infectar outros filhotes.'}]}
- ]},
-{
- nome:'Mel',esp:'cao',raca:'Beagle',sexo:'Fêmea',idade:'2 anos',peso:'12 kg',size:.92,cor:'#c9853f',cor2:'#3a2a20',cor3:'#ffffff',
- queixa:'Comeu uma barra inteira de chocolate amargo (100 g) há 1 hora. Por enquanto parece normal.',
- perola:'Na intoxicação por chocolate a dose de metilxantinas por kg orienta tudo. Com até cerca de 2 horas e paciente assintomático, induza vômito; depois, carvão ativado, fluidos e monitorização cardíaca.',
- etapas:[
-  {t:'Avaliação',q:'Qual a primeira conduta?',o:[
-   {x:'Calcular a dose de teobromina ingerida e fazer o exame físico',a:'prancheta',p:100,f:'Chocolate amargo tem cerca de 5 a 8 mg de metilxantinas por grama: 100 g dão cerca de 40 a 65 mg/kg para Mel. Há risco de sinais cardíacos e até de convulsões.'},
-   {x:'Esperar aparecerem sintomas',a:'esperar',p:0,f:'Esperar faz perder a janela para a descontaminação.'},
-   {x:'Dar leite para "cortar" o chocolate',a:'medicar',p:0,f:'É um mito: o leite não neutraliza a teobromina.'}]},
-  {t:'Descontaminação',q:'Ingestão há cerca de 1 h e Mel sem sintomas. O que fazer?',o:[
-   {x:'Induzir o vômito com apomorfina',a:'injetar',p:100,f:'Com menos de 2 h de ingestão e paciente assintomático, a indução de vômito é indicada. Saiu bastante chocolate!'},
-   {x:'Dar sal na boca para provocar vômito',a:'medicar',p:0,f:'O sal pode causar hipernatremia grave. Não é recomendado.'},
-   {x:'Dar óleo mineral como laxante',a:'medicar',p:0,f:'Não remove a teobromina e há risco de pneumonia aspirativa.'}]},
-  {t:'Tratamento de suporte',q:'Após o vômito, o que mais?',o:[
-   {x:'Carvão ativado em doses repetidas, fluidoterapia e esvaziar a bexiga com frequência',a:'fluido',p:100,f:'A teobromina passa pela circulação entero-hepática (o carvão repetido interrompe esse ciclo) e pode ser reabsorvida da bexiga.'},
-   {x:'Alta imediata, já que vomitou',a:'casa',p:40,f:'Parte da toxina já foi absorvida. Carvão ativado e monitorização ainda são indicados.'},
-   {x:'Anti-inflamatório',a:'medicar',p:0,f:'Não tem indicação aqui e pode lesar o estômago.'}]},
-  {t:'Monitorização',q:'Como acompanhar Mel nas próximas horas?',o:[
-   {x:'Monitorar FC, ECG, pressão e temperatura por 12 a 24 h',a:'auscultar',p:100,f:'Taquicardia e arritmias podem aparecer; se surgirem, há tratamento específico. Mel teve alta no dia seguinte, bem!'},
-   {x:'Só avaliar se piorar em casa',a:'casa',p:0,f:'As arritmias podem surgir horas depois e precisam de monitorização.'},
-   {x:'Sedar profundamente por precaução',a:'injetar',p:0,f:'Sedação sem indicação mascara sinais e traz riscos.'}]}
- ]},
-{
- nome:'Dona Miúda',esp:'gato',raca:'Sem raça definida',sexo:'Fêmea castrada',idade:'14 anos',peso:'3,1 kg (era 4,5 kg)',size:.92,cor:'#9aa0a6',cor2:'#6f757b',cor3:'#eceff1',
- queixa:'Come muito mais do que antes mas continua emagrecendo, bebe muita água, urina muito e às vezes vomita. Anda agitada e mia à noite.',
- perola:'Gato idoso com polifagia, perda de peso, PU/PD e taquicardia: pense em hipertireoidismo. Avalie sempre os rins e a pressão arterial, porque o hipertireoidismo pode mascarar doença renal crônica.',
- etapas:[
-  {t:'Exame físico',q:'No exame de Dona Miúda, o que é essencial?',o:[
-   {x:'Auscultação cardíaca e palpação da região cervical (tireoide)',a:'auscultar',p:100,f:'Nódulo tireoidiano palpável, FC de 240 bpm e um sopro sistólico leve.'},
-   {x:'Só pesar e aumentar a ração',a:'dieta',p:0,f:'O emagrecimento com apetite aumentado indica uma doença por trás.'},
-   {x:'Só vermifugar',a:'medicar',p:0,f:'Verminose não explica o quadro de uma gata idosa com esses sinais.'}]},
-  {t:'Diagnóstico',q:'Quais exames você pede?',o:[
-   {x:'T4 total sérico, hemograma, bioquímica (creatinina e SDMA) e urinálise',a:'sangue',p:100,f:'T4 total elevado: hipertireoidismo confirmado. Função renal no limite, a ser reavaliada após o tratamento.'},
-   {x:'Só a glicemia',a:'sangue',p:40,f:'Diabetes é um diferencial para polifagia e PU/PD, mas não explica o nódulo e a taquicardia.'},
-   {x:'Só o ultrassom abdominal',a:'ultrassom',p:40,f:'Pode ajudar em outros diferenciais, mas não diagnostica hipertireoidismo.'}]},
-  {t:'Avaliação complementar',q:'Antes de iniciar o tratamento, o que mais avaliar?',o:[
-   {x:'Pressão arterial sistólica (Doppler)',a:'pressao',p:100,f:'190 mmHg: hipertensão secundária, com risco de lesão nos olhos, nos rins e no coração. Ela também será tratada.'},
-   {x:'Nada, iniciar logo',a:'esperar',p:0,f:'A hipertensão é comum nesses pacientes e causa lesões em órgãos-alvo.'},
-   {x:'Radiografia do crânio',a:'raiox',p:0,f:'Não tem indicação neste caso.'}]},
-  {t:'Tratamento',q:'Qual o tratamento inicial?',o:[
-   {x:'Metimazol oral em dose baixa, reavaliando T4 e função renal em 2 a 4 semanas',a:'medicar',p:100,f:'Outras opções são o iodo radioativo (curativo), a dieta restrita em iodo e a tireoidectomia. Dona Miúda voltou a ganhar peso!'},
-   {x:'Levotiroxina',a:'medicar',p:0,f:'Levotiroxina é hormônio tireoidiano: pioraria o hipertireoidismo!'},
-   {x:'Prednisolona',a:'medicar',p:0,f:'Corticoide não trata hipertireoidismo.'}]}
- ]}
-];
+/* Casos: ficam em casos.js (window.NIVEIS) */
+const LV=window.NIVEIS||[];
 
 /* ================= ESTADO ================= */
-const G={ci:0,si:0,score:0,hp:100,log:[],busy:false};
 const S={x:-40,face:1,arm:0,armB:0,head:0,walk:false,ph:0,tailSpd:4,tailAmp:12,tailBase:0,nod:0,size:1,esp:'cao',sick:0};
 let K=1, sound=true, actx=null;
 try{K=localStorage.getItem('vc_fast')==='1'?.5:1;sound=localStorage.getItem('vc_snd')!=='0'}catch(e){}
@@ -435,7 +388,7 @@ function say(text,force){
 }
 const ACT_TXT={conversar:'O veterinário conversa com o tutor.',palpar:'Palpando o paciente.',auscultar:'Auscultando o coração.',injetar:'Aplicando a injeção.',sangue:'Coletando sangue.',
  raiox:'Hora do raio X!',ultrassom:'Fazendo o ultrassom.',fluido:'Instalando o soro.',cirurgia:'Para o centro cirúrgico!',medicar:'Dando o medicamento.',teste:'Fazendo o teste rápido.',
- sonda:'Passando a sonda.',limpar:'Desinfetando o ambiente.',esperar:'Esperando...',casa:'Liberando o paciente para casa.',prancheta:'Fazendo as contas.',pressao:'Medindo a pressão.',dieta:'Oferecendo comida.'};
+ sonda:'Passando a sonda.',limpar:'Desinfetando o ambiente.',esperar:'Esperando...',casa:'Liberando o paciente para casa.',prancheta:'Fazendo as contas.',pressao:'Medindo a pressão.',dieta:'Oferecendo comida.',otoscopio:'Examinando o ouvido.',gotas:'Pingando as gotas.',pente:'Passando o pente fino.',microscopio:'Olhando no microscópio.'};
 
 /* --- janela de escolha de voz --- */
 let natTries=0;
@@ -482,7 +435,7 @@ function petSVG(p){
  <g id="pbody">
   <rect x="-24" y="-14" width="6" height="14" rx="3" fill="${d}"/><rect x="-14" y="-14" width="6" height="14" rx="3" fill="${c}"/>
   <rect x="12" y="-14" width="6" height="14" rx="3" fill="${d}"/><rect x="20" y="-14" width="6" height="14" rx="3" fill="${c}"/>
-  <ellipse cx="0" cy="-21" rx="30" ry="13" fill="${c}"/>
+  <ellipse cx="0" cy="-21" rx="${p.gordo?36:30}" ry="${p.gordo?16:13}" fill="${c}"/>
   <path d="M-8 -32 q4 8 0 16 M2 -33 q4 8 0 16 M12 -32 q4 8 0 14" stroke="${d}" stroke-width="2.5" fill="none" opacity=".7"/>
   <ellipse cx="-6" cy="-12" rx="17" ry="5" fill="${w}" opacity=".7"/>
   <rect id="bandage" opacity="0" x="-16" y="-30" width="30" height="16" rx="4" fill="#fff" stroke="#c5d2df"/>
@@ -543,6 +496,9 @@ const TOOLS={
  prancheta:'<g transform="rotate(90)"><rect x="-2" y="-10" width="18" height="22" rx="2" fill="#b07a45"/><rect x="0" y="-7" width="14" height="17" fill="#fff"/><path d="M2 -3h10M2 1h10M2 5h7" stroke="#9fb3c6"/></g>',
  spray:'<rect x="-5" y="0" width="10" height="16" rx="3" fill="#8bd3e6"/><rect x="-3" y="-5" width="6" height="6" fill="#2a9d8f"/><path d="M3 -4h5" stroke="#2a9d8f" stroke-width="2"/>',
  swab:'<path d="M0 0v18" stroke="#fff" stroke-width="2"/><ellipse cx="0" cy="20" rx="2.5" ry="4" fill="#f3f7fb" stroke="#c5d2df"/>',
+ otoscopio:'<rect x="-3" y="-2" width="6" height="13" rx="2" fill="#2d2d2d"/><path d="M-4 11h8l-2.5 10h-3z" fill="#9aa7b4"/>',
+ gotas:'<rect x="-3" y="-5" width="6" height="7" rx="2.5" fill="#ff6b57"/><path d="M-2 2h4l-1 16h-2z" fill="#e8f6ff" stroke="#6b8aa6" stroke-width=".8"/>',
+ pente:'<rect x="-7" y="0" width="14" height="4" rx="1" fill="#ff6b57"/><path d="M-6 4v7M-3.5 4v7M-1 4v7M1.5 4v7M4 4v7M6.5 4v7" stroke="#ff6b57" stroke-width="1.3"/>',
  tigela:'<path d="M-9 4 h18 l-3 9 h-12z" fill="#ff6b57"/><ellipse cx="0" cy="4" rx="9" ry="2.5" fill="#b8693a"/>',
  bolsa:'<rect x="-6" y="0" width="12" height="16" rx="4" fill="#dff1ff" stroke="#8bb7e0"/>',
  '':''
@@ -555,6 +511,8 @@ const SH={
  star:'<path d="M0 -6 1.8 -1.9 6 -1.9 2.6 0.8 3.7 5 0 2.6 -3.7 5 -2.6 0.8 -6 -1.9 -1.8 -1.9Z" fill="#ffd166"/>',
  drop:'<path d="M0 -5 C 3 -1 4 1 4 2.5 A4 4 0 0 1 -4 2.5 C -4 1 -3 -1 0 -5Z" fill="#7cc4f2"/>',
  ydrop:'<path d="M0 -4 C 2 -1 3 1 3 2 A3 3 0 0 1 -3 2 C -3 1 -2 -1 0 -4Z" fill="#f2d14b"/>',
+ flea:'<circle r="1.4" fill="#1b1b1b"/>',
+ light:'<path d="M0 0 L-14 -6 L-14 6Z" fill="#ffe27a" fill-opacity=".7"/>',
  bubble:'<circle r="4" fill="#fff" fill-opacity=".5" stroke="#8bd3e6"/>',
  mist:'<circle r="3" fill="#bde9f5" fill-opacity=".8"/>',
  ring:'<circle r="5" fill="none" stroke="#ff6b57" stroke-width="1.5"/>',
@@ -606,6 +564,9 @@ function frame(now){
   const e=$('eyes');if(e){const bl=(T%3.7)<.12;e.setAttribute('transform',bl?`translate(0,${S.esp==='gato'?-36:-44}) scale(1,.15) translate(0,${S.esp==='gato'?36:44})`:'')}
   if(S.sick>0&&Math.random()<dt*S.sick*1.2&&!reduce){const [x,y]=petPt(S.esp==='gato'?-28:-34,S.esp==='gato'?-48:-56);spawn('sweat',x+(Math.random()*10-5),y,{vy:8,g:40,max:900})}
  }
+ // decoração animada
+ const f=$('fish');if(f&&PG.dec.includes('d_aquario')){const fx=170+Math.sin(T*.7)*14;f.setAttribute('transform',`translate(${fx},${138+Math.sin(T*1.3)*3}) scale(${Math.cos(T*.7)>0?1:-1},1)`)}
+ const z=$('zzz');if(z)z.setAttribute('transform',`translate(${Math.sin(T)*2},${-(T*6%10)})`);
  // partículas
  for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.life+=dt*1000;
   if(p.life>=p.max){p.el.remove();parts.splice(i,1);continue}
@@ -644,6 +605,8 @@ async function showMark(kind){
 }
 
 /* ================= AÇÕES ANIMADAS ================= */
+const earP=()=>petPt(S.esp==='gato'?-27:-31,S.esp==='gato'?-46:-47);
+async function headShakePet(){const h=$('phead');await tween(500,t=>S.nod=Math.sin(t*Math.PI*6)*2,lin);S.nod=0}
 const chest=()=>petPt(S.esp==='gato'?-18:-22,-28), belly=()=>petPt(0,-18), mouthP=()=>petPt(S.esp==='gato'?-42:-60,S.esp==='gato'?-28:-32), rear=()=>petPt(S.esp==='gato'?28:36,-18);
 const ACT={
  async conversar(o){
@@ -677,7 +640,7 @@ const ACT={
   await goTo(TABLEX-40,1);setTool('');await armTo(-40,300);
   const xr=$('xray');await tween(700,t=>xr.setAttribute('transform',`translate(${PX},${lerp(-80,118,t)})`));
   sfx.zap();await fadeTo('shade',.82,250);op('skel',1);
-  const gas=$('gas');if(gas&&CASES[G.ci].nome==='Thor')tween(500,t=>{gas.setAttribute('rx',t*14);gas.setAttribute('ry',t*9)});
+  const gas=$('gas');if(gas&&G.c&&G.c.id==='dvg')tween(500,t=>{gas.setAttribute('rx',t*14);gas.setAttribute('ry',t*9)});
   for(let i=0;i<2;i++){op('shade',.4);await wait(70);op('shade',.82);await wait(110)}
   await wait(1000);op('skel',0);await fadeTo('shade',0,300);
   await tween(600,t=>xr.setAttribute('transform',`translate(${PX},${lerp(118,-80,t)})`));
@@ -742,6 +705,27 @@ const ACT={
   await fadeTo('gauge',1,250);await tween(1300,t=>n.setAttribute('transform',`translate(0,6) rotate(${lerp(-80,62,t)})`));
   gt.textContent='190 mmHg';await wait(900);fadeTo('gauge',0,300);op('cuff',0);
  },
+ async otoscopio(){
+  await goTo(TABLEX,1);setTool('otoscopio');await armTo(-82,450);
+  for(let i=0;i<5;i++){const [x,y]=earP();spawn('light',x+6,y,{max:320,s:1+i%2*.2});await wait(260)}
+ },
+ async gotas(){
+  await goTo(TABLEX,1);setTool('gotas');await armTo(-88,450);
+  for(let i=0;i<5;i++){const [x,y]=earP();spawn('drop',x,y-10,{vy:10,g:120,max:380,s:.6});await wait(200)}
+  await headShakePet();
+ },
+ async pente(){
+  await goTo(TABLEX,1);setTool('pente');await armTo(-64,400);
+  for(let i=0;i<3;i++){const [x,y]=petPt(6+i*6,-40);for(let k=0;k<3;k++)spawn('flea',x+Math.random()*8,y,{vx:(Math.random()-.5)*30,vy:-10,g:140,max:700});await wiggle(1,14,380)}
+ },
+ async microscopio(){
+  await goTo(TABLEX,1);setTool('swab');await armTo(-60,400);await wiggle(2,8,350);await armTo(-20,300);setTool('');
+  const d=$('microDots');let h='';
+  for(let i=0;i<14;i++){const a=Math.random()*6.28,r=Math.random()*22,x=Math.cos(a)*r,y=Math.sin(a)*r,rot=Math.random()*180;
+   h+=G.c&&G.c.id==='otite'?`<g transform="translate(${x} ${y}) rotate(${rot})"><ellipse cx="-2.5" rx="3" ry="2.6" fill="#7b4fa8"/><ellipse cx="2.5" rx="2.6" ry="2.2" fill="#7b4fa8"/></g>`:`<circle cx="${x}" cy="${y}" r="${2+Math.random()*2}" fill="${i%3?'#c77dba':'#7b4fa8'}"/>`}
+  d.innerHTML=h;const m=$('micro');m.setAttribute('transform',`translate(${PX},66)`);
+  await fadeTo('micro',1,300);sfx.tap();await wait(1500);fadeTo('micro',0,300);
+ },
  async dieta(){
   await goTo(TABLEX,1);setTool('tigela');await armTo(-72,450);
   for(let i=0;i<6;i++){const [x,y]=mouthP();spawn('crumb',x+4,y+4,{vx:(Math.random()-.5)*30,vy:-20,g:120,max:600});await wait(120)}
@@ -765,43 +749,155 @@ async function perform(o){
  G.busy=false;
 }
 
-/* ================= INTERFACE ================= */
+/* ================= PROGRESSO ================= */
 const P=$('panel');
+const PG={xp:0,coins:0,stars:{},best:{},owned:[],eq:{coat:'branco',skin:1,hair:0,hstyle:'curto',glasses:false,steth:false,wall:'azul'},dec:[],items:{dica:3,soro:1},ach:[],nome:'',seen:0};
+try{const sv=JSON.parse(localStorage.getItem('vc_prog')||'null');if(sv){Object.assign(PG,sv);PG.eq=Object.assign({coat:'branco',skin:1,hair:0,hstyle:'curto',glasses:false,steth:false,wall:'azul'},sv.eq||{});PG.items=Object.assign({dica:0,soro:0},sv.items||{})}}catch(e){}
+const saveP=()=>{try{localStorage.setItem('vc_prog',JSON.stringify(PG))}catch(e){}};
+const nf=n=>Math.round(n).toLocaleString('pt-BR');
+const RANKS=[[0,'Estudante de veterinária'],[500,'Estagiário(a)'],[1500,'Residente'],[3500,'Clínico(a) geral'],[6500,'Especialista'],[10000,'Diretor(a) da clínica']];
+function rankOf(xp){let i=0;RANKS.forEach((r,j)=>{if(xp>=r[0])i=j});return i}
+const NEED=8; // estrelas no nível anterior para desbloquear o próximo
+const HPLOSS=[[25,10],[28,12],[34,15]];
+const starsIn=l=>LV[l].casos.reduce((s,c)=>s+(PG.stars[c.id]||0),0);
+const totalStars=()=>LV.reduce((s,_,i)=>s+starsIn(i),0);
+const levelOpen=l=>l===0||starsIn(l-1)>=NEED;
+const caseOpen=(l,j)=>levelOpen(l)&&(j===0||(PG.stars[LV[l].casos[j-1].id]||0)>0);
+const allDone=l=>LV[l].casos.every(c=>PG.stars[c.id]>0);
+const starTxt=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+
+/* --- visual: jalecos, pele, cabelo, clínica --- */
+const COATS={branco:['Branco','#ffffff','#e3ebf3','#2a9d8f'],azul:['Azul-céu','#cfe6ff','#b5d4f5','#1f4e8c'],rosa:['Rosa','#ffd6e0','#f5bccb','#c2185b'],
+ lilas:['Lilás','#e3d7ff','#cdbdf2','#5e35b1'],amarelo:['Amarelo','#fff1b8','#f3df92','#e09b16'],preto:['Preto estiloso','#2b2f36','#1d2026','#ff6b57']};
+const SKINS=[['#f5d0b5','#e6b896'],['#e8b48a','#dba67c'],['#c68a62','#b07752'],['#9a6644','#865739'],['#6b4430','#5a3826']];
+const HAIRS=['#4a2f22','#1f1a17','#d9a441','#b5462a','#9e9e9e'];
+const HSTYLES=[['curto','Curto'],['comprido','Comprido'],['cacheado','Cacheado'],['raspado','Raspado']];
+const WALLS={azul:['#e6f0fa','#d3e4f4','#c3d8ec'],pessego:['#fff0e6','#fde0cf','#f6cdb6'],lilas:['#f1ecfb','#e2d9f5','#d3c6ee']};
+function applyLook(){
+ const e=PG.eq,c=COATS[e.coat]||COATS.branco,sk=SKINS[e.skin]||SKINS[1],hr=HAIRS[e.hair]||HAIRS[0];
+ $('vcoat').setAttribute('fill',c[1]);$('vscrub').setAttribute('fill',c[3]);
+ document.querySelectorAll('.sleeveF').forEach(x=>x.setAttribute('fill',c[1]));
+ document.querySelectorAll('.sleeveB').forEach(x=>x.setAttribute('fill',c[2]));
+ document.querySelectorAll('#vet .skin').forEach(x=>x.setAttribute('fill',x.classList.contains('ear')?sk[1]:sk[0]));
+ document.querySelectorAll('#vet .hair,#vet .brow').forEach(x=>x.setAttribute(x.classList.contains('brow')?'stroke':'fill',hr));
+ $('vshort').setAttribute('display',e.hstyle==='curto'||e.hstyle==='comprido'?'inline':'none');
+ $('vlong').setAttribute('display',e.hstyle==='comprido'?'inline':'none');
+ $('vcurly').setAttribute('display',e.hstyle==='cacheado'?'inline':'none');
+ if(e.hstyle==='raspado'){$('vshort').setAttribute('display','inline');$('vshort').setAttribute('opacity',.35)}else $('vshort').setAttribute('opacity',1);
+ $('vglasses').setAttribute('display',e.glasses?'inline':'none');
+ $('vsteth').setAttribute('stroke',e.steth?'#d4a017':'#2d2d2d');$('vstethD').setAttribute('fill',e.steth?'#ffd166':'#9aa7b4');
+ const w=WALLS[e.wall]||WALLS.azul;$('gw1').setAttribute('stop-color',w[0]);$('gw2').setAttribute('stop-color',w[1]);$('wain').setAttribute('fill',w[2]);
+ ['d_planta','d_tapete','d_diploma','d_aquario','d_mascote'].forEach(d=>$(d).setAttribute('display',PG.dec.includes(d)?'inline':'none'));
+}
+
+/* --- loja --- */
+const SHOP=[
+ {id:'dica3',cat:'Ajuda no plantão',n:'3 dicas do mentor',d:'Cada dica elimina uma alternativa errada.',price:200,item:'dica',qty:3},
+ {id:'soro',cat:'Ajuda no plantão',n:'Soro extra',d:'Devolve 20% de saúde ao paciente (uma vez por caso).',price:150,item:'soro',qty:1},
+ {id:'coat_azul',cat:'Jalecos',n:'Jaleco azul-céu',d:'Com pijama cirúrgico azul-marinho.',price:300,coat:'azul'},
+ {id:'coat_rosa',cat:'Jalecos',n:'Jaleco rosa',d:'Com pijama cirúrgico pink.',price:300,coat:'rosa'},
+ {id:'coat_lilas',cat:'Jalecos',n:'Jaleco lilás',d:'Com pijama cirúrgico roxo.',price:400,coat:'lilas'},
+ {id:'coat_amarelo',cat:'Jalecos',n:'Jaleco amarelo',d:'Alegre para os plantões longos.',price:400,coat:'amarelo'},
+ {id:'coat_preto',cat:'Jalecos',n:'Jaleco preto',d:'Para quem chegou ao topo.',price:700,coat:'preto'},
+ {id:'glasses',cat:'Acessórios',n:'Óculos',d:'Visual de quem estudou muito.',price:250},
+ {id:'steth',cat:'Acessórios',n:'Estetoscópio dourado',d:'Para ouvir até o que o tutor não contou.',price:600},
+ {id:'d_planta',cat:'Clínica',n:'Vaso de planta',d:'Deixa a sala mais acolhedora.',price:300,dec:1},
+ {id:'d_tapete',cat:'Clínica',n:'Tapete',d:'Embaixo da mesa de exame.',price:250,dec:1},
+ {id:'d_diploma',cat:'Clínica',n:'Diploma na parede',d:'Mostre sua formação.',price:400,dec:1},
+ {id:'d_aquario',cat:'Clínica',n:'Aquário',d:'Peixinho que acalma os pacientes.',price:600,dec:1},
+ {id:'d_mascote',cat:'Clínica',n:'Gato mascote',d:'Dorme em cima do armário.',price:900,dec:1},
+ {id:'wall_pessego',cat:'Clínica',n:'Parede pêssego',d:'Pintura nova para a sala.',price:350,wall:'pessego'},
+ {id:'wall_lilas',cat:'Clínica',n:'Parede lilás',d:'Pintura nova para a sala.',price:350,wall:'lilas'}];
+
+/* --- conquistas --- */
+const ACH=[
+ {id:'primeiro',n:'Primeiro atendimento',d:'Conclua um caso.',r:50,t:()=>Object.keys(PG.stars).length>=1},
+ {id:'perfeito',n:'Caso perfeito',d:'Ganhe 3 estrelas num caso.',r:100,t:()=>Object.values(PG.stars).some(v=>v===3)},
+ {id:'facil',n:'Rotina dominada',d:'Conclua todos os casos do nível Fácil.',r:200,t:()=>allDone(0)},
+ {id:'medio',n:'Plantonista',d:'Conclua todos os casos do nível Médio.',r:300,t:()=>allDone(1)},
+ {id:'avancado',n:'Mestre da clínica',d:'Conclua todos os casos do nível Avançado.',r:500,t:()=>allDone(2)},
+ {id:'semdica',n:'Sem ajuda',d:'3 estrelas num caso avançado sem usar dica.',r:200,t:c=>c&&c.lv===2&&c.stars===3&&!c.dica},
+ {id:'estrelas',n:'Colecionador(a) de estrelas',d:'Junte 30 estrelas.',r:300,t:()=>totalStars()>=30},
+ {id:'compras',n:'Clínica nova',d:'Compre seu primeiro item na loja.',r:50,t:()=>PG.owned.length>0},
+ {id:'todas',n:'Lenda veterinária',d:'Ganhe 3 estrelas em todos os casos.',r:1000,t:()=>LV.every(l=>l.casos.every(c=>PG.stars[c.id]===3))}];
+function checkAch(ctx){
+ const got=[];
+ ACH.forEach(a=>{if(!PG.ach.includes(a.id)&&a.t(ctx)){PG.ach.push(a.id);PG.coins+=a.r;got.push(a)}});
+ if(got.length){saveP();setCoins();got.forEach(a=>toast(`Conquista: ${a.n}`,`+${a.r} moedas`))}
+ return got;
+}
+
+/* --- avisos --- */
+const TQ=[];let tBusy=false;
+function toast(t,sub){TQ.push([t,sub]);if(!tBusy)nextToast()}
+function nextToast(){const x=TQ.shift();if(!x){tBusy=false;return}tBusy=true;const el=$('toast');el.innerHTML=`<b>${esc(x[0])}</b>${x[1]?`<span>${esc(x[1])}</span>`:''}`;el.hidden=false;el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');sfx.ok();setTimeout(()=>{el.hidden=true;nextToast()},2600)}
+
+/* ================= TELAS ================= */
+const G={lv:0,ci:0,si:0,pts:0,hp:100,log:[],busy:false,dica:false,soro:false,c:null};
 function show(html,speech){P.innerHTML=`<div class="fade">${speech?'<button class="rep" id="rep">Repetir narração</button>':''}${html}</div>`;P.scrollTop=0;
- if(speech){lastSay=speech;const r=$('rep');r.onclick=()=>say(lastSay,true);say(speech)}}
-function setScore(){$('score').textContent=G.score+' pts'}
-function setHP(){
- const h=G.hp;$('hpBar').style.width=h+'%';$('hpBar').style.background=h>=70?'var(--ok)':h>=40?'var(--mid)':'var(--bad)';$('hpTxt').textContent=h+'%';
- S.sick=h>=70?0:h>=40?1:2.5;
-}
-const maxScore=CASES.reduce((s,c)=>s+c.etapas.length*100,0);
-function best(){try{return +localStorage.getItem('vc_best')||0}catch(e){return 0}}
+ if(innerWidth<860&&scrollY>0)scrollTo({top:0,behavior:'smooth'});
+ if(speech){lastSay=speech;$('rep').onclick=()=>say(lastSay,true);say(speech)}}
+function setCoins(){$('score').innerHTML=`<i class="coin"></i>${nf(PG.coins)}`}
+function setHP(){const h=G.hp;$('hpBar').style.width=h+'%';$('hpBar').style.background=h>=70?'var(--ok)':h>=40?'var(--mid)':'var(--bad)';$('hpTxt').textContent=h+'%';S.sick=h>=70?0:h>=40?1:2.5}
+const on=(id,f)=>{const el=$(id);if(el)el.onclick=()=>{sfx.tap();f()}};
+function resetProps(){['iv','bag','shade','card','clock','gauge','micro'].forEach(i=>op(i,0))}
+function idleScene(){$('hp').hidden=true;resetProps();if(!$('pet').firstChild)setPet(LV[0].casos[0]);if(Math.abs(S.x-HOME)>2)goTo(HOME,1)}
 
-function title(){
- $('hp').hidden=true;G.ci=0;G.score=0;setScore();
- setPet(CASES[0]);S.x=HOME;S.face=1;
- const b=best();
- show(`<span class="tag">Plantão veterinário</span>
- <h2>Cada escolha vira ação na mesa de exame</h2>
- <p>Atenda ${CASES.length} pacientes. Em cada etapa, escolha a conduta: o veterinário executa na hora e você descobre se o paciente melhorou.</p>
- <div class="card"><ul class="steps">
-  <li><span class="dot" style="background:var(--ok)">✓</span>Conduta correta: 100 pts</li>
-  <li><span class="dot" style="background:var(--mid)">!</span>Parcialmente adequada: 40 pts, o paciente piora um pouco</li>
-  <li><span class="dot" style="background:var(--bad)">✕</span>Inadequada: 0 pts, o paciente piora</li></ul></div>
- ${b?`<p class="muted">Seu recorde: <b>${b}</b> de ${maxScore} pts</p>`:''}
- <button class="btn" id="go">Começar plantão</button>
- <button class="btn alt" id="goV" style="margin-top:12px">Escolher a voz do narrador</button>
+function home(){
+ idleScene();stopSay();
+ const r=rankOf(PG.xp),nx=RANKS[r+1],base=RANKS[r][0];
+ const pct=nx?Math.min(100,(PG.xp-base)/(nx[0]-base)*100):100;
+ show(`<div class="career">
+  <span class="tag">${PG.nome?esc(PG.nome):'Sua carreira'}</span>
+  <h2>${RANKS[r][1]}</h2>
+  <div class="xp"><i style="width:${pct}%"></i></div>
+  <p class="muted small">${nx?`${nf(PG.xp)} / ${nf(nx[0])} XP para <b>${nx[1]}</b>`:`${nf(PG.xp)} XP · cargo máximo!`}</p>
+  <div class="stats"><div><b>${totalStars()}<small>/${LV.length*15}</small></b>estrelas</div><div><b>${nf(PG.coins)}</b>moedas</div><div><b>${PG.ach.length}<small>/${ACH.length}</small></b>conquistas</div></div>
+ </div>
+ <button class="btn" id="play">${totalStars()?'Continuar plantão':'Começar plantão'}</button>
+ <div class="grid2">
+  <button class="btn alt" id="shop">Loja</button><button class="btn alt" id="avatar">Personagem</button>
+  <button class="btn alt" id="achv">Conquistas</button><button class="btn alt" id="goV">Narração</button></div>
+ <details class="card"><summary>Como funciona</summary><ul class="steps">
+  <li><span class="dot" style="background:var(--ok)">✓</span>Escolha certa: pontos cheios. Parcial: 40%. Errada: zero, e o paciente piora.</li>
+  <li><span class="dot" style="background:var(--mid)">★</span>Estrelas: 3 sem erros, 2 com 60% dos pontos, 1 ao concluir. ${NEED} estrelas abrem o próximo nível.</li>
+  <li><span class="dot" style="background:var(--acc)">$</span>Pontos viram moedas e XP. Moedas compram dicas, soro, jalecos e decoração; XP sobe seu cargo.</li></ul></details>
  <p class="note">Jogo educativo. Os casos são fictícios e simplificados; doses e condutas reais dependem de avaliação veterinária.</p>`);
- $('go').onclick=()=>{sfx.tap();intro()};$('goV').onclick=openDlg;
- (async()=>{await wait(300);await armTo(-150,300);await armTo(-120,250);await armTo(-150,250);await armTo(0,300)})();
+ on('play',levels);on('shop',shop);on('avatar',avatar);on('achv',achv);$('goV').onclick=openDlg;
 }
 
-function intro(){
- const c=CASES[G.ci];G.si=0;G.hp=100;G.log=[];setHP();
- ['iv','bag','shade','card','clock','gauge'].forEach(i=>op(i,0));
- setPet(c);$('hpName').textContent=c.nome;$('hp').hidden=false;
+function levels(){
+ idleScene();
+ show(`<button class="back" id="bk">‹ Início</button><h2>Escolha o nível</h2>
+ <div class="lvls">${LV.map((l,i)=>{const op=levelOpen(i),st=starsIn(i);
+  return `<button class="lvl lv${i}" data-l="${i}" ${op?'':'disabled'}>
+   <span class="lvh"><b>${esc(l.nome)}</b><span class="st">★ ${st}/${l.casos.length*3}</span></span>
+   <span class="lvd">${esc(l.desc)}</span>
+   <span class="lvbar"><i style="width:${st/(l.casos.length*3)*100}%"></i></span>
+   ${op?'':`<span class="lock">Bloqueado: precisa de ${NEED} estrelas no nível ${esc(LV[i-1].nome)} (tem ${starsIn(i-1)})</span>`}
+  </button>`}).join('')}</div>`);
+ on('bk',home);
+ P.querySelectorAll('.lvl').forEach(b=>b.onclick=()=>{sfx.tap();cases(+b.dataset.l)});
+}
+
+function cases(l){
+ idleScene();G.lv=l;const L=LV[l];
+ show(`<button class="back" id="bk">‹ Níveis</button><span class="tag">Nível ${esc(L.nome)}</span><h2>Pacientes do dia</h2>
+ <div class="clist">${L.casos.map((c,j)=>{const op=caseOpen(l,j),st=PG.stars[c.id]||0;
+  return `<button class="crow" data-j="${j}" ${op?'':'disabled'}>
+   <span class="cn">${j+1}</span>
+   <span class="ct"><b>${op?esc(c.tit):'Bloqueado'}</b><small>${op?`${esc(c.nome)} · ${c.esp==='cao'?'Cão':'Gato'}, ${esc(c.raca)}`:'Conclua o caso anterior'}</small></span>
+   <span class="cs ${st?'':'none'}">${starTxt(st)}</span></button>`}).join('')}</div>`);
+ on('bk',levels);
+ P.querySelectorAll('.crow').forEach(b=>b.onclick=()=>{sfx.tap();intro(l,+b.dataset.j)});
+}
+
+function intro(l,j){
+ const c=LV[l].casos[j];Object.assign(G,{lv:l,ci:j,si:0,pts:0,hp:100,log:[],dica:false,soro:false,c});setHP();
+ resetProps();setPet(c);$('hpName').textContent=c.nome;$('hp').hidden=false;
  S.x=-40;S.face=1;goTo(HOME,1);
- show(`<span class="tag">Caso ${G.ci+1} de ${CASES.length}</span>
+ const best=PG.stars[c.id]||0;
+ show(`<button class="back" id="bk">‹ Pacientes</button><span class="tag">${esc(LV[l].nome)} · Caso ${j+1} de ${LV[l].casos.length}${best?` · Melhor: ${starTxt(best)}`:''}</span>
  <h2>${esc(c.nome)}</h2>
  <div class="facts card">
   <div><b>Espécie</b>${c.esp==='cao'?'Cão':'Gato'}</div><div><b>Raça</b>${esc(c.raca)}</div>
@@ -809,22 +905,31 @@ function intro(){
  <p class="muted" style="margin:0">Queixa do tutor:</p>
  <blockquote>"${esc(c.queixa)}"</blockquote>
  <button class="btn" id="go">Atender ${esc(c.nome)}</button>`,
- `Caso ${G.ci+1}. ${c.nome}. ${c.esp==='cao'?'Cão':'Gato'}, ${c.raca}, ${c.sexo}, ${c.idade}. Queixa do tutor: ${c.queixa}`);
- $('go').onclick=()=>{sfx.tap();ask()};
+ `Caso ${j+1}. ${c.nome}. ${c.esp==='cao'?'Cão':'Gato'}, ${c.raca}, ${c.sexo}, ${c.idade}. Queixa do tutor: ${c.queixa}`);
+ on('go',ask);on('bk',()=>cases(l));
 }
 
+const ptsOf=o=>Math.round(o.p*LV[G.lv].mult);
 function ask(){
- const c=CASES[G.ci],e=c.etapas[G.si];
+ const c=G.c,e=c.etapas[G.si];
  const opts=shuffle(e.o);
  show(`<div class="prog">${c.etapas.map((_,i)=>`<i class="${i<=G.si?'on':''}"></i>`).join('')}</div>
- <span class="tag">Etapa ${G.si+1}/${c.etapas.length} · ${esc(e.t)}</span>
+ <div class="row"><span class="tag">Etapa ${G.si+1}/${c.etapas.length} · ${esc(e.t)}</span><span class="sp"></span>
+ ${PG.items.dica>0?`<button class="mini" id="dica">Dica do mentor (${PG.items.dica})</button>`:''}</div>
  <div class="q">${esc(e.q)}</div>
  <div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${'ABCD'[i]}</span><span>${esc(o.x)}</span></button>`).join('')}</div>
  <p class="hint">Toque numa opção e veja o veterinário em ação</p>`,
  `Etapa ${G.si+1}: ${e.t}. ${e.q}`+(NV.opts?' '+opts.map((o,i)=>`Opção ${'ABCD'[i]}: ${o.x}.`).join(' '):''));
- P.querySelectorAll('.opt').forEach(b=>b.onclick=async()=>{
+ const bs=[...P.querySelectorAll('.opt')];
+ on('dica',()=>{
+  const cand=bs.filter(b=>!b.disabled&&opts[+b.dataset.i].p===0);
+  const pick=cand[Math.random()*cand.length|0];if(!pick)return;
+  pick.disabled=true;pick.classList.add('out');PG.items.dica--;saveP();G.dica=true;$('dica').remove();
+  say(`O mentor descartou a opção ${'ABCD'[+pick.dataset.i]}.`,false);
+ });
+ bs.forEach(b=>b.onclick=async()=>{
   if(G.busy)return;sfx.tap();stopSay();
-  P.querySelectorAll('.opt').forEach(x=>x.disabled=true);b.classList.add('sel');
+  bs.forEach(x=>x.disabled=true);b.classList.add('sel');const d=$('dica');if(d)d.remove();
   P.querySelector('.hint').textContent='Executando...';
   const o=opts[+b.dataset.i];
   if(innerWidth<860)$('scene').scrollIntoView({behavior:'smooth',block:'start'});
@@ -834,58 +939,122 @@ function ask(){
 }
 
 function feedback(o,e){
- const c=CASES[G.ci];
- G.score+=o.p;setScore();
- if(o.p<100)G.hp=Math.max(10,G.hp-(o.p>0?12:28));setHP();
- G.log.push({t:e.t,p:o.p});
+ const c=G.c,pt=ptsOf(o),loss=HPLOSS[G.lv];
+ G.pts+=pt;
+ if(o.p<100)G.hp=Math.max(10,G.hp-(o.p>0?loss[1]:loss[0]));setHP();
+ G.log.push({t:e.t,p:o.p,pt});
  const bestO=e.o.find(x=>x.p===100);
  const v=o.p>=100?['v-ok','Conduta correta!']:o.p>0?['v-mid','Parcialmente adequada']:['v-bad','Conduta inadequada'];
  const lastStep=G.si===c.etapas.length-1;
+ const canSoro=G.hp<100&&!G.soro&&PG.items.soro>0;
  show(`<span class="tag">Etapa ${G.si+1}/${c.etapas.length} · ${esc(e.t)}</span>
- <p class="verdict ${v[0]}">${v[1]} <span class="muted" style="font-size:18px">+${o.p} pts</span></p>
+ <p class="verdict ${v[0]}">${v[1]} <span class="muted" style="font-size:18px">+${pt} pts</span></p>
  <p>${esc(o.f)}</p>
  ${o.p<100?`<div class="best"><b>Melhor conduta:</b> ${esc(bestO.x)}<br><span class="muted">${esc(bestO.f)}</span></div>`:''}
+ ${canSoro?`<button class="btn alt" id="soro">Usar soro extra: +20% de saúde (${PG.items.soro})</button>`:''}
  <button class="btn" id="go">${lastStep?'Ver desfecho':'Próxima etapa'}</button>`,
- `${v[1]} Mais ${o.p} pontos. ${o.f}`+(o.p<100?` A melhor conduta seria: ${bestO.x}.`:''));
- $('go').onclick=()=>{sfx.tap();G.si++;lastStep?caseEnd():ask()};
+ `${v[1]} Mais ${pt} pontos. ${o.f}`+(o.p<100?` A melhor conduta seria: ${bestO.x}.`:''));
+ on('go',()=>{G.si++;lastStep?caseEnd():ask()});
+ on('soro',async()=>{$('soro').disabled=true;PG.items.soro--;G.soro=true;saveP();
+  await fadeTo('iv',1,300);for(let i=0;i<6;i++){spawn('drop',347,106,{vy:20,g:80,max:300,s:.5});await wait(100)}
+  G.hp=Math.min(100,G.hp+20);setHP();wag(true);const [x,y]=chest();burst('heart',x,y-10,5,{sp:30,up:40,g:-10,max:900});
+  $('soro').remove();setTimeout(()=>wag(false),1500)});
 }
 
 function caseEnd(){
- const c=CASES[G.ci],pts=G.log.reduce((s,l)=>s+l.p,0),h=G.hp;
+ const c=G.c,l=G.lv,max=c.etapas.length*100*LV[l].mult,h=G.hp;
+ const pct=G.pts/max,stars=pct>=.999?3:pct>=.6?2:1;
+ const old=PG.stars[c.id]||0,bonus=Math.max(0,stars-old)*50;
+ const rk0=rankOf(PG.xp),open0=LV.map((_,i)=>levelOpen(i));
+ PG.stars[c.id]=Math.max(old,stars);PG.best[c.id]=Math.max(PG.best[c.id]||0,G.pts);
+ PG.xp+=G.pts;PG.coins+=G.pts+bonus;saveP();setCoins();
+ const rk1=rankOf(PG.xp),msgs=[];
+ if(rk1>rk0)msgs.push(`Promoção! Agora você é <b>${RANKS[rk1][1]}</b>.`);
+ LV.forEach((L,i)=>{if(!open0[i]&&levelOpen(i))msgs.push(`Nível <b>${esc(L.nome)}</b> desbloqueado!`)});
  const out=h>=70?['v-ok','Alta! Recuperação completa']:h>=40?['v-mid','Alta após internação prolongada']:['v-bad','Estado crítico: transferido para a UTI'];
- const lastCase=G.ci===CASES.length-1;
+ const next=G.ci+1<LV[l].casos.length?G.ci+1:-1,lvlDone=next<0;
  if(h>=70){wag(true);goTo(TABLEX,1).then(()=>armTo(-150,300)).then(()=>{const [x,y]=chest();burst('heart',x,y-10,10,{sp:40,up:60,g:-10,max:1300});burst('star',x,y-10,8,{sp:60,up:40,g:20,max:1100})}).then(()=>wait(600)).then(()=>armTo(0,300)).then(()=>wag(false))}
  show(`<span class="tag">Desfecho · ${esc(c.nome)}</span>
  <p class="verdict ${out[0]}">${out[1]}</p>
- <ul class="steps">${G.log.map(l=>`<li><span class="dot" style="background:${l.p>=100?'var(--ok)':l.p>0?'var(--mid)':'var(--bad)'}">${l.p>=100?'✓':l.p>0?'!':'✕'}</span>${esc(l.t)}<span class="sp"></span><b>${l.p}</b></li>`).join('')}</ul>
+ <div class="bigstars">${[1,2,3].map(i=>`<span class="${i<=stars?'on':''}" style="animation-delay:${i*.25}s">★</span>`).join('')}</div>
+ <div class="earn"><div><b>+${nf(G.pts+bonus)}</b>moedas</div><div><b>+${nf(G.pts)}</b>XP</div></div>
+ ${bonus?`<p class="muted small" style="text-align:center">Inclui bônus de ${bonus} por estrela nova</p>`:''}
+ ${msgs.map(m=>`<div class="best">${m}</div>`).join('')}
+ <ul class="steps">${G.log.map(x=>`<li><span class="dot" style="background:${x.p>=100?'var(--ok)':x.p>0?'var(--mid)':'var(--bad)'}">${x.p>=100?'✓':x.p>0?'!':'✕'}</span>${esc(x.t)}<span class="sp"></span><b>${x.pt}</b></li>`).join('')}</ul>
  <div class="card"><b>Pérola clínica</b><br>${esc(c.perola)}</div>
- <p><b>${pts}</b> de ${c.etapas.length*100} pts neste caso</p>
- <button class="btn" id="go">${lastCase?'Ver resultado final':'Próximo paciente'}</button>`,
- `Desfecho de ${c.nome}: ${out[1]}. Você fez ${pts} pontos neste caso. Pérola clínica: ${c.perola}`);
- $('go').onclick=async()=>{sfx.tap();if(lastCase){final();return}
-  await goTo(420,1);G.ci++;intro()};
+ ${lvlDone?`<div class="best"><b>Nível ${esc(LV[l].nome)} concluído!</b> ${l+1<LV.length?(levelOpen(l+1)?'O próximo nível já está aberto.':`Junte ${NEED} estrelas aqui para abrir o próximo nível.`):'Você atendeu todos os casos. Tente 3 estrelas em todos!'}</div>`:''}
+ ${next>=0?`<button class="btn" id="nx">Próximo paciente</button>`:`<button class="btn" id="lv">Escolher nível</button>`}
+ <div class="grid2"><button class="btn alt" id="again">Jogar de novo</button><button class="btn alt" id="map">Pacientes</button></div>`,
+ `Desfecho de ${c.nome}: ${out[1]}. Você ganhou ${stars} ${stars>1?'estrelas':'estrela'} e ${G.pts+bonus} moedas. ${rk1>rk0?`Promoção! Agora você é ${RANKS[rk1][1]}. `:''}Pérola clínica: ${c.perola}`);
+ if(rk1>rk0)toast('Promoção!',RANKS[rk1][1]);
+ checkAch({lv:l,stars,dica:G.dica});
+ on('nx',async()=>{await goTo(420,1);intro(l,next)});on('lv',levels);on('again',()=>intro(l,G.ci));on('map',()=>cases(l));
 }
 
-function final(){
- $('hp').hidden=true;
- const pct=G.score/maxScore,b=best();
- try{if(G.score>b)localStorage.setItem('vc_best',G.score)}catch(e){}
- const rank=pct>=.9?'Especialista':pct>=.7?'Clínico(a) experiente':pct>=.5?'Residente':'Estagiário(a)';
- show(`<span class="tag">Fim do plantão</span>
- <h2>${rank}</h2>
- <div class="big">${G.score}<span style="font-size:22px;color:var(--soft)"> / ${maxScore}</span></div>
- <p>${G.score>b?'Novo recorde!':`Recorde: ${Math.max(b,G.score)} pts`}</p>
- <p class="muted">${pct>=.9?'Raciocínio clínico afiado. Seus pacientes agradecem!':pct>=.7?'Muito bem! Revise as pérolas dos casos em que perdeu pontos.':'Bom começo! Jogue de novo: as opções mudam de ordem a cada partida.'}</p>
- <button class="btn" id="go">Jogar novamente</button>`,
- `Fim do plantão! Você fez ${G.score} de ${maxScore} pontos. Sua classificação: ${rank}.`);
- $('go').onclick=()=>{sfx.tap();title()};
- goTo(TABLEX,1).then(async()=>{for(let i=0;i<3;i++){await armTo(-160,220);await armTo(-130,220)}await armTo(0,300)});
+function shop(){
+ idleScene();
+ const cats=[...new Set(SHOP.map(s=>s.cat))];
+ const state=s=>{
+  if(s.item)return['buy',`Comprar · ${s.price}`,`Você tem ${PG.items[s.item]||0}`];
+  const own=PG.owned.includes(s.id);
+  if(!own)return['buy',`Comprar · ${s.price}`,''];
+  if(s.coat)return PG.eq.coat===s.coat?['off','Vestindo','']:['use','Vestir',''];
+  if(s.wall)return PG.eq.wall===s.wall?['use','Voltar ao azul','']:['use','Pintar',''];
+  if(s.dec)return PG.dec.includes(s.id)?['use','Guardar','']:['use','Colocar',''];
+  if(s.id==='glasses')return['use',PG.eq.glasses?'Tirar':'Usar',''];
+  if(s.id==='steth')return['use',PG.eq.steth?'Guardar':'Usar',''];
+ };
+ show(`<button class="back" id="bk">‹ Início</button><div class="row"><h2>Loja</h2><span class="sp"></span><span class="wallet"><i class="coin"></i>${nf(PG.coins)}</span></div>
+ <p class="muted">As compras aparecem na clínica lá em cima.</p>
+ ${cats.map(cat=>`<p class="lab">${cat}</p><div class="shop">${SHOP.filter(s=>s.cat===cat).map(s=>{const[st,lab,sub]=state(s);
+  return `<div class="item"><span><b>${esc(s.n)}</b><small>${esc(s.d)}${sub?` · ${sub}`:''}</small></span>
+  <button class="mini ${st}" data-id="${s.id}" ${st==='off'||(st==='buy'&&PG.coins<s.price)?'disabled':''}>${lab}</button></div>`}).join('')}</div>`).join('')}`);
+ on('bk',home);
+ P.querySelectorAll('.item .mini').forEach(b=>b.onclick=()=>{
+  const s=SHOP.find(x=>x.id===b.dataset.id),[st]=state(s),y=P.scrollTop;
+  if(st==='buy'){if(PG.coins<s.price)return;PG.coins-=s.price;sfx.ok();
+   if(s.item)PG.items[s.item]=(PG.items[s.item]||0)+s.qty;
+   else{PG.owned.push(s.id);if(s.coat)PG.eq.coat=s.coat;if(s.wall)PG.eq.wall=s.wall;if(s.dec)PG.dec.push(s.id);if(s.id==='glasses')PG.eq.glasses=true;if(s.id==='steth')PG.eq.steth=true}
+   toast('Comprado!',s.n);
+  }else{sfx.tap();
+   if(s.coat)PG.eq.coat=s.coat;
+   if(s.wall)PG.eq.wall=PG.eq.wall===s.wall?'azul':s.wall;
+   if(s.dec)PG.dec=PG.dec.includes(s.id)?PG.dec.filter(d=>d!==s.id):[...PG.dec,s.id];
+   if(s.id==='glasses')PG.eq.glasses=!PG.eq.glasses;
+   if(s.id==='steth')PG.eq.steth=!PG.eq.steth;}
+  saveP();setCoins();applyLook();checkAch();shop();P.scrollTop=y;
+ });
+}
+
+function avatar(){
+ idleScene();
+ const e=PG.eq,coats=Object.keys(COATS).filter(k=>k==='branco'||PG.owned.includes('coat_'+k));
+ show(`<button class="back" id="bk">‹ Início</button><h2>Personagem</h2>
+ <label class="lab" for="nm">Seu nome no jogo</label>
+ <input id="nm" class="inp" maxlength="24" placeholder="Ex.: Dra. Ana" value="${esc(PG.nome)}">
+ <p class="lab">Tom de pele</p><div class="sw8">${SKINS.map((s,i)=>`<button class="swc ${e.skin===i?'on':''}" data-k="skin" data-v="${i}" style="background:${s[0]}" aria-label="Tom de pele ${i+1}"></button>`).join('')}</div>
+ <p class="lab">Cabelo</p><div class="chips">${HSTYLES.map(h=>`<button class="chip" data-k="hstyle" data-v="${h[0]}" aria-pressed="${e.hstyle===h[0]}">${h[1]}</button>`).join('')}</div>
+ <div class="sw8" style="margin-top:8px">${HAIRS.map((h,i)=>`<button class="swc ${e.hair===i?'on':''}" data-k="hair" data-v="${i}" style="background:${h}" aria-label="Cor de cabelo ${i+1}"></button>`).join('')}</div>
+ <p class="lab">Jaleco</p><div class="chips">${coats.map(k=>`<button class="chip" data-k="coat" data-v="${k}" aria-pressed="${e.coat===k}">${COATS[k][0]}</button>`).join('')}</div>
+ ${coats.length<Object.keys(COATS).length?'<p class="muted small">Mais jalecos e acessórios na loja.</p>':''}
+ <button class="btn" id="ok">Pronto</button>`);
+ on('bk',home);on('ok',home);
+ $('nm').oninput=ev=>{PG.nome=ev.target.value.slice(0,24);saveP()};
+ P.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{sfx.tap();const k=b.dataset.k,v=b.dataset.v;PG.eq[k]=k==='skin'||k==='hair'?+v:v;saveP();applyLook();const y=P.scrollTop;avatar();P.scrollTop=y;
+  (async()=>{await armTo(-150,220);await armTo(-120,200);await armTo(0,250)})()});
+}
+
+function achv(){
+ idleScene();
+ show(`<button class="back" id="bk">‹ Início</button><h2>Conquistas</h2><p class="muted">${PG.ach.length} de ${ACH.length} desbloqueadas</p>
+ <div class="clist">${ACH.map(a=>{const ok=PG.ach.includes(a.id);return `<div class="crow ${ok?'':'dim'}"><span class="cn ${ok?'ok':''}">${ok?'✓':'?'}</span><span class="ct"><b>${esc(a.n)}</b><small>${esc(a.d)}</small></span><span class="cs">+${a.r}</span></div>`}).join('')}</div>`);
+ on('bk',home);
 }
 
 $('fast').onclick=e=>{K=K<1?1:.5;e.currentTarget.setAttribute('aria-pressed',K<1);try{localStorage.setItem('vc_fast',K<1?'1':'0')}catch(x){}};
 $('snd').onclick=e=>{sound=!sound;e.currentTarget.setAttribute('aria-pressed',sound);try{localStorage.setItem('vc_snd',sound?'1':'0')}catch(x){}};
 
-title();
+applyLook();setCoins();home();
 }
 </script>
 </body>
