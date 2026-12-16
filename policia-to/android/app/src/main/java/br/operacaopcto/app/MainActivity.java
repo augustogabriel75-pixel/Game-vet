@@ -26,7 +26,7 @@ public class MainActivity extends Activity {
         s.setDomStorageEnabled(true); // guarda recorde e preferências
         s.setMediaPlaybackRequiresUserGesture(false);
         web.setWebViewClient(new WebViewClient());
-        web.setWebChromeClient(new WebChromeClient()); // mostra as caixas de confirmação (confirm)
+        web.setWebChromeClient(new WebChromeClient()); // diálogos padrão do navegador
         narrador = new Narrador(this);
         web.addJavascriptInterface(narrador, "AndroidTTS");
         setContentView(web);

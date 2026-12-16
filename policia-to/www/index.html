@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f1a2b">
 <title>Operação PC-TO</title>
+<meta name="claude:search" content="Jogo de quiz para estudar para o concurso da Polícia Civil do Tocantins, com questões de certo ou errado e múltipla escolha no estilo Cebraspe. Cada acerto faz um investigador animado alcançar e prender um suspeito numa perseguição pela cidade. Tem simulado cronometrado, desafio do dia, caderno de erros, loja, conquistas e narração por voz.">
 <style>
 :root{--bg:#0f1a2b;--bg2:#16243a;--card:#1c2d48;--card2:#243a5c;--line:#2f4a72;--tx:#eef3fb;--mut:#9fb2cf;--gold:#f2b632;--ok:#2ecc71;--bad:#ef5350;--mid:#f39c12;--blue:#4c8dff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -114,7 +115,9 @@ label.sw input{width:22px;height:22px;accent-color:var(--gold)}
 input[type=range]{width:100%;accent-color:var(--gold)}
 /* DIALOGO VOZ */
 #dlg{position:fixed;inset:0;background:#000a;display:flex;align-items:flex-end;justify-content:center;z-index:20}
-#dlg[hidden]{display:none}
+#dlg[hidden],#ask[hidden]{display:none}
+#ask{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;z-index:25;padding:16px}
+#ask .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;max-width:420px;width:100%}
 #dlg .box{background:var(--bg);border:1px solid var(--line);border-radius:20px 20px 0 0;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
 .vrow{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:6px;margin-bottom:6px;background:var(--card)}
 .vrow.on{border-color:var(--gold)}
@@ -242,6 +245,7 @@ input[type=range]{width:100%;accent-color:var(--gold)}
     <div id="vlist"></div>
   </div>
 </div>
+<div id="ask" hidden role="alertdialog" aria-modal="true" aria-labelledby="askT"><div class="box"><p id="askT" style="margin:0 0 14px"></p><div class="row"><button class="btn alt" id="askN">Cancelar</button><button class="btn" id="askY">Confirmar</button></div></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script src="questoes/portugues.js"></script>
@@ -423,7 +427,10 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let cur='sHome',stack=[];
 function show(id,push=true){if(push&&cur!==id)stack.push(cur);document.querySelectorAll('.scr').forEach(s=>s.hidden=s.id!==id);cur=id;window.scrollTo(0,0);stopSay();
  if(id==='sHome'){stack=[];renderHome()}}
-function back(){if(!$('dlg').hidden){closeDlg();return true}
+function ask(msg,yes){return new Promise(res=>{$('askT').textContent=msg;$('askY').textContent=yes||'Confirmar';$('ask').hidden=false;$('askY').focus();
+ const done=v=>{$('ask').hidden=true;$('askY').onclick=$('askN').onclick=null;askRes=null;res(v)};askRes=done;$('askY').onclick=()=>done(true);$('askN').onclick=()=>done(false)})}
+let askRes=null;
+function back(){if(askRes){askRes(false);return true}if(!$('dlg').hidden){closeDlg();return true}
  if(cur==='sJogo'){sairJogo();return true}
  if(cur==='sHome')return false;const p=stack.pop()||'sHome';
  if(p==='sJogo'||p==='sFim'){show('sHome',false);return true}
@@ -583,8 +590,9 @@ async function finish(){if(R.done)return;R.done=true;clearInterval(tmr);stopSay(
  if($('fNext'))$('fNext').onclick=()=>startOp(mid,f+1);
  checkAch();
  say(($('fBox').querySelector('h2')||{}).textContent||'')}
-function sairJogo(){if(R&&R.done)return;if(R&&R.mode==='sim'&&R.ans.length){if(confirm('Entregar o simulado agora? As questões não respondidas contam como em branco.')){R.answered=true;finish()}return}
- if(R&&!R.done&&R.ans.length&&!confirm('Sair da operação? O progresso desta fase será perdido.'))return;clearInterval(tmr);stopSay();R=null;show('sHome',false)}
+async function sairJogo(){if(!R||R.done)return;const r0=R;
+ if(R.mode==='sim'&&R.ans.length){if(await ask('Entregar o simulado agora? As questões não respondidas contam como em branco.','Entregar')&&R===r0&&!R.done){R.answered=true;finish()}return}
+ if(R.ans.length&&!(await ask('Sair da operação? O progresso desta fase será perdido.','Sair')))return;if(R!==r0||R.done)return;clearInterval(tmr);stopSay();R=null;show('sHome',false)}
 $('jSair').onclick=sairJogo;
 
 /* ================= CONQUISTAS ================= */
@@ -648,7 +656,7 @@ function pPerfil(){setP('Perfil e ajustes',`<div class="card"><label class="smal
  $('pfNome').oninput=e=>{PG.nome=e.target.value.trim();save()};
  $('pBody').querySelectorAll('[data-cg]').forEach(b=>b.onclick=()=>{PG.cargo=b.dataset.cg;save();pPerfil()});
  $('pfEst').onchange=e=>{PG.estudo=e.target.checked;save()};$('pfSom').onchange=e=>{PG.som=e.target.checked;save()};$('pfVoz').onclick=openDlg;
- $('pfReset').onclick=()=>{if(confirm('Apagar estrelas, moedas, estatísticas e compras? Isso não pode ser desfeito.')){localStorage.removeItem('pcto_prog');location.reload()}}}
+ $('pfReset').onclick=async()=>{if(await ask('Apagar estrelas, moedas, estatísticas e compras? Isso não pode ser desfeito.','Apagar tudo')){try{localStorage.removeItem('pcto_prog')}catch(e){}location.reload()}}}
 let simSel=null,simN=20;
 function pSim(){if(!simSel)simSel=MAT.filter(m=>PG.cargo!=='inv'||m.id!=='ml').map(m=>m.id);
  const pool=ALL.filter(q=>simSel.includes(q.m)).length;
