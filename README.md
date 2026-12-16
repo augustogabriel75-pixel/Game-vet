@@ -1,5 +1,7 @@
 # VetCasos 🐾
 
+> Neste repositório também está o **Operação PC-TO** 🚓, quiz de estudo para o concurso da Polícia Civil do Tocantins. Veja [`policia-to/README.md`](policia-to/README.md).
+
 Jogo educativo de **casos clínicos veterinários** para Android. Em cada etapa do atendimento você escolhe uma conduta e o veterinário **executa a ação animada** na mesa de exame: palpação, ausculta, injeção, coleta de sangue, raio-X, ultrassom, soro, cirurgia, sondagem, medicação e outras.
 
 ## Níveis e casos (15)
